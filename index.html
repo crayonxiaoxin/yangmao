@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<title>最近羊毛合集</title>
+<style>
+  /* ==== opencode 风格：等宽字体 / 发丝线 / 直角 / 黑白块面 ==== */
+  :root{
+    --bg:#fafafa; --surface:#ffffff; --surface2:#f4f4f4; --ink:#111111; --muted:#6e6e6e;
+    --line:#e2e2e2; --strong:#111111;
+    --red:#b42318; --red-soft:#fdecea; --green:#177245; --green-soft:#e7f4ec;
+    --amber:#96650a; --amber-soft:#faf2df; --blue:#175cd3; --blue-soft:#eaf1fe;
+    --chip:#f4f4f4;
+    --accent:#111111; --accent-soft:#f0f0f0; --accent-ink:#111111;
+    --block:#111111; --block-ink:#fafafa; --block-muted:#a6a6a6; --block-line:#3d3d3d; --block-soft:#1e1e1e;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a; --surface:#121212; --surface2:#1a1a1a; --ink:#f5f5f5; --muted:#9c9c9c;
+      --line:#262626; --strong:#f5f5f5;
+      --red:#f87171; --red-soft:#331714; --green:#4ade80; --green-soft:#12291b;
+      --amber:#fbbf24; --amber-soft:#2e2410; --blue:#93c5fd; --blue-soft:#16283f;
+      --chip:#1a1a1a;
+      --accent:#f5f5f5; --accent-soft:#1a1a1a; --accent-ink:#f5f5f5;
+      --block:#f5f5f5; --block-ink:#0a0a0a; --block-muted:#5c5c5c; --block-line:#c9c9c9; --block-soft:#e8e8e8;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  ::selection{background:var(--ink);color:var(--bg)}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  a{color:var(--accent-ink);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 72px;counter-reset:sec}
+  @media (max-width:560px){.wrap{padding:20px 14px 56px}}
+
+  /* header —— 无盒子，大标题 + 等宽元信息 */
+  .head{padding:18px 0 26px;border-bottom:1px solid var(--line)}
+  .head h1{font-family:var(--mono);font-size:38px;line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+  .head h1::before{content:"";display:inline-block;width:.42em;height:.42em;background:var(--ink);margin-right:.35em}
+  .head .sub{color:var(--muted);font-size:15px;margin:0 0 10px;max-width:68ch}
+  .head .meta{font-family:var(--mono);color:var(--muted);font-size:12.5px;line-height:1.7;margin:0}
+  .head .meta b{color:var(--ink);font-weight:700}
+  @media (max-width:560px){.head h1{font-size:29px}}
+
+  /* urgent strip —— 黑框 + 等宽时间 */
+  .urgent{margin:22px 0 4px;background:var(--surface);border:1.5px solid var(--strong);padding:16px 18px}
+  .urgent h2{margin:0 0 10px;font-family:var(--mono);font-size:14.5px;font-weight:700;color:var(--ink)}
+  .urgent ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .urgent li{font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+  .urgent .when{font-family:var(--mono);font-weight:700;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .urgent a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+  /* toolbar —— 吸顶、发丝线分隔、无模糊 */
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin-top:6px;border-bottom:1px solid var(--line)}
+  .search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:14px;outline:none}
+  .search::placeholder{color:var(--muted)}
+  .search:focus{border-color:var(--strong)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;padding:7px 14px;font-family:var(--mono);font-size:13px;cursor:pointer;min-height:36px;font-weight:500;transition:border-color .15s ease,background .15s ease,color .15s ease}
+  .fbtn:hover{border-color:var(--strong)}
+  .fbtn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:9px}
+
+  /* sections —— [01] 编号 + 发丝线 */
+  section{margin-top:42px;counter-increment:sec}
+  .sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+  .sec-head h2{font-family:var(--mono);font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sec-head h2::before{content:"[" counter(sec,decimal-leading-zero) "] ";font-size:13px;font-weight:500;color:var(--muted)}
+  .sec-head span{font-family:var(--mono);color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right}
+  section>h3{font-family:var(--mono);font-weight:700}
+  section>h3::before{content:"// ";color:var(--muted);font-weight:500}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+
+  /* cards —— 直角、发丝线、无阴影 */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:15px 16px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease}
+  .card:hover{border-color:var(--strong)}
+  .card.soldout{opacity:.55}
+  .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card h3{margin:0;font-size:15.5px;line-height:1.4;font-weight:700}
+  .card h3 a{color:var(--ink)}
+  .card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+  .get{font-size:14px;font-weight:600;margin:0}
+  .desc{font-size:13px;color:var(--muted);margin:0}
+  .how{font-size:13px;margin:0}
+  .how b{color:var(--ink)}
+  .how a,.desc a,.catch a{text-decoration:underline;text-underline-offset:2px}
+  .catch{font-size:12.5px;color:var(--muted);background:var(--surface2);padding:8px 10px;margin:0}
+  .catch b{color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-family:var(--mono);font-size:11px;font-weight:500;padding:2px 7px;border:1px solid var(--line);background:transparent;color:var(--muted);white-space:nowrap;line-height:1.5}
+  .tag.nocard{color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,transparent)}
+  .tag.cardreq{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+  .tag.kyc{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 55%,transparent)}
+  .tag.deadline{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+  .tag.deadline.soon{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 55%,transparent)}
+  .tag.deadline.ok{color:var(--muted);border-color:var(--line)}
+  .tag.star{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+  .tag.warn{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+  .src{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:auto}
+  .src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+
+  /* 首选卡 —— opencode 式纯黑块面（深色模式下反转为白块） */
+  .card.top{background:var(--block);border-color:var(--block);color:var(--block-ink)}
+  .card.top:hover{border-color:var(--block)}
+  .card.top h3 a{color:var(--block-ink)}
+  .card.top .how b,.card.top .catch b{color:var(--block-ink)}
+  .card.top .desc,.card.top .catch,.card.top .src,.card.top .src a{color:var(--block-muted)}
+  .card.top .catch{background:var(--block-soft)}
+  .card.top .tag{color:var(--block-muted);border-color:var(--block-line)}
+  .card.top .tag.star{background:var(--block-ink);color:var(--block);border-color:var(--block-ink)}
+  .card.top code.code{background:var(--block-ink);color:var(--block)}
+  .card.top .copy{background:transparent;color:var(--block-ink);border-color:var(--block-line)}
+  .card.top .copy:hover{border-color:var(--block-ink)}
+  .card.top a{color:var(--block-ink)}
+
+  /* code chip —— 黑底白字终端块 */
+  .code-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  code.code{font-family:var(--mono);font-size:13px;font-weight:500;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:0;letter-spacing:.02em;word-break:break-all}
+  .copy{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;padding:4px 12px;font-family:var(--mono);font-size:12px;cursor:pointer;min-height:32px;font-weight:500;transition:border-color .15s ease,background .15s ease,color .15s ease}
+  .copy:hover{border-color:var(--strong)}
+  .copy.done{background:var(--green);color:#fff;border-color:var(--green)}
+
+  /* compact list rows */
+  .rows{display:grid;gap:0;border:1px solid var(--line);background:var(--surface)}
+  .row{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:baseline;flex-wrap:wrap;transition:background .15s ease}
+  .row:last-child{border-bottom:none}
+  .row:hover{background:var(--surface2)}
+  .row .rn{font-family:var(--mono);font-weight:700;font-size:13.5px;min-width:150px}
+  .row .rg{font-size:13.5px;flex:1;min-width:200px}
+  .row .rc{font-size:12.5px;color:var(--muted);width:100%}
+  .row .rc a{text-decoration:underline;text-underline-offset:2px}
+  @media (max-width:560px){.row .rn{min-width:0}}
+
+  /* status cards */
+  .status-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:720px){.status-grid{grid-template-columns:1fr}}
+  .scard{background:var(--surface);border:1px solid var(--line);padding:13px 15px;display:flex;gap:11px;align-items:flex-start;transition:border-color .15s ease}
+  .scard:hover{border-color:var(--strong)}
+  .dot{width:9px;height:9px;border-radius:0;margin-top:6px;flex:none}
+  .dot.ok{background:var(--green)} .dot.warn{background:var(--amber)} .dot.gone{background:var(--red)}
+  .scard h3{margin:0 0 3px;font-size:14.5px}
+  .scard p{margin:0;font-size:12.5px;color:var(--muted)}
+  .scard a,.note a{text-decoration:underline;text-underline-offset:2px}
+
+  .note{background:var(--surface);border:1px solid var(--line);padding:15px 17px}
+  .note ul{margin:6px 0 0;padding-left:18px}
+  .note li{font-size:13.5px;margin:5px 0;color:var(--muted)}
+  .note li b{color:var(--ink)}
+  .hidden{display:none!important}
+  .empty{font-family:var(--mono);padding:30px;text-align:center;color:var(--muted);font-size:13.5px;border:1px dashed var(--line);margin-top:28px}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:12px;line-height:1.8}
+
+  /* expired divider (inserted by script) */
+  .gone-divider{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--muted);font-family:var(--mono);font-size:12px;font-weight:500;margin:8px 0 -2px}
+  .gone-divider::before,.gone-divider::after{content:"";flex:1;border-top:1px dashed var(--line)}
+
+  /* sources / channels —— opencode 式共边网格 */
+  .channels{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  @media (max-width:720px){.channels{grid-template-columns:1fr}}
+  .chan{background:var(--surface);border:1px solid var(--line);margin:0 -1px -1px 0;padding:14px 16px}
+  .chan h3{margin:0 0 4px;font-family:var(--mono);font-size:14px;font-weight:700}
+  .chan h3 span{color:var(--muted);font-weight:500;font-size:12.5px}
+  .chan p{margin:0;font-size:13px;color:var(--muted)}
+  .src-note{font-family:var(--mono);font-size:12px;color:var(--muted);margin:14px 2px 0;line-height:1.8}
+
+  @media (max-width:560px){
+    .sec-head{flex-wrap:wrap}
+    .sec-head span{margin-left:0;text-align:left}
+    .urgent{padding:14px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card,.fbtn,.row,.copy,.scard{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <h1>最近羊毛合集</h1>
+    <p class="sub">免费 VPS、免费/特价域名、兑换码、AI 额度与其他福利 —— 覆盖最近约一周（11 月底至 12 月 7 日）在 X 与网上出现的信息，中英文来源都有。</p>
+    <p class="meta">数据核查时间：<b>2026 年 12 月 7 日早上刷新</b> · 所有条目均为当天在搜索索引/已打开页面中查到的，<b>没有逐个实际注册验证</b>；单来源、小服务商的条目请按“未验证”看待。</p>
+  </header>
+
+  <div class="urgent" role="region" aria-label="马上截止">
+    <h2>⏰ 先抢这些 —— 按截止时间排</h2>
+    <ul>
+      <li><span class="when">12/7 09:00 截止</span><span><a href="#zcode">ZCode 1 亿 GLM-5.4 tokens</a>（2026-12-07 09:00 CST 截止，先到先得，领完即止）。</span></li>
+      <li><span class="when">12/7 23:00 截止</span><span><a href="#manus-mx">Manus 墨西哥 App of the Day — 10 万 Credits</a>（2026-12-07 23:00 CST 截止，仅墨西哥地区）。</span></li>
+      <li><span class="when">12/7 截止</span><span><a href="#photoroom">PhotoRoom Max 免费 1 个月</a>（码 PHOTOBFCM，2026-12-07 截止，具体时刻未公布）。</span></li>
+      <li><span class="when">12/7 截止</span><span><a href="#domain-com">Domain.com — 全站码 CC9 / Y7W</a>（码到 2026-12-07）。</span></li>
+    </ul>
+  </div>
+
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="搜索：VPS、域名、DeepSeek、兑换码…" aria-label="搜索羊毛">
+    <div class="filters" id="filters">
+      <button class="fbtn active" data-f="all">全部</button>
+      <button class="fbtn" data-f="nocard">⭐ 无卡免 KYC</button>
+      <button class="fbtn" data-f="urgent">⏰ 本周截止</button>
+      <button class="fbtn" data-f="vps">免费 VPS</button>
+      <button class="fbtn" data-f="domain">域名</button>
+      <button class="fbtn" data-f="ai">AI 额度 / 兑换码</button>
+      <button class="fbtn" data-f="other">其他福利</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <!-- ============ VPS ============ -->
+  <section data-sec="vps">
+    <div class="sec-head"><h2>免费 VPS / 云服务器</h2><span>含沙盒额度与低价年付（单独标注）</span></div>
+    <div class="grid">
+
+      <article class="card top" data-cat="vps nocard" data-name="NeoHeberg 免费 VPS">
+        <div class="card-top"><h3><a href="https://tahoo.tech/resources/neoheberg-free-vps-512mb-ram-ipv6" target="_blank" rel="noopener">NeoHeberg 免费 VPS</a></h3><span class="tag star">⭐ 首选</span></div>
+        <p class="get">512MB 内存 · 25% vCPU · 5GB SSD · 250GB/月流量 · root · 公网 IPv6</p>
+        <p class="how"><b>领法：</b>在 neoheberg.fr 下单 Free VPS（0 Coins）。</p>
+        <div class="tags"><span class="tag nocard">无卡</span><span class="tag deadline ok">长期 · 11/30 已核实</span></div>
+        <p class="catch"><b>坑：</b>仅 IPv6（IPv4 要 €1.50/月）；手动续期，过期 4 天后删除；可能因不活跃/过载停机；每人 1 台。小非营利服务商（2025 年 4 月成立，Discord 约 1,000 人），重要数据自己备份。</p>
+        <p class="src">来源：<a href="https://tahoo.tech/resources/neoheberg-free-vps-512mb-ram-ipv6" target="_blank" rel="noopener">tahoo.tech</a></p>
+      </article>
+
+      <article class="card top" data-cat="vps nocard" data-name="Prized $30 沙盒额度">
+        <div class="card-top"><h3><a href="https://prized.dev" target="_blank" rel="noopener">Prized — $30 云沙盒</a></h3><span class="tag star">⭐ 首选</span></div>
+        <p class="get">$30 一次性额度 · 2 vCPU/4GB microVM · 最多同时 10 个 · 单个最长跑 60 分钟</p>
+        <p class="desc">预装 Docker / Claude Code / Codex；5 个区域（俄勒冈、加州、俄亥俄、弗吉尼亚、法兰克福）。</p>
+        <p class="how"><b>领法：</b>prized.dev 用邮箱 + 6 位验证码注册。</p>
+        <div class="tags"><span class="tag nocard">无卡 · 无验证码</span><span class="tag deadline ok">额度 90 天内有效</span></div>
+        <p class="catch"><b>坑：</b>空闲自动休眠，余额耗尽即停；无 GPU、无 Windows。</p>
+        <p class="src">来源：<a href="https://prized.dev" target="_blank" rel="noopener">prized.dev</a> · <a href="https://prized.dev/docs/free-sandbox-api" target="_blank" rel="noopener">文档</a></p>
+      </article>
+
+      <article class="card top" data-cat="vps nocard" data-name="Daytona $200 算力">
+        <div class="card-top"><h3><a href="https://perq.sh/compare/agent-sandbox-credits-e2b-vs-daytona" target="_blank" rel="noopener">Daytona — $200 算力</a></h3><span class="tag star">⭐ 首选</span></div>
+        <p class="get">$200 一次性 · Starter · v2 Firecracker microVM · 24 小时会话 · 100 个沙盒</p>
+        <p class="how"><b>领法：</b>在 daytona.io 注册（经 Perq 核实）。</p>
+        <div class="tags"><span class="tag nocard">无卡（11/30 核实）</span><span class="tag deadline ok">未注明过期</span></div>
+        <p class="src">来源：<a href="https://perq.sh/compare/agent-sandbox-credits-e2b-vs-daytona" target="_blank" rel="noopener">perq.sh 对比页</a></p>
+      </article>
+
+      <article class="card top" data-cat="vps nocard" data-name="E2B $100 额度">
+        <div class="card-top"><h3><a href="https://perq.sh/compare/agent-sandbox-credits-e2b-vs-daytona" target="_blank" rel="noopener">E2B — $100 额度</a></h3><span class="tag star">⭐ 首选</span></div>
+        <p class="get">$100 一次性 · Hobby · 10 个并发 · 1 小时会話 · Firecracker</p>
+        <p class="how"><b>领法：</b>在 e2b.dev 注册。</p>
+        <div class="tags"><span class="tag nocard">无卡</span><span class="tag deadline ok">一次性</span></div>
+        <p class="catch"><b>注意：</b>11 月 11 日起并发从 20 砍到 10。</p>
+        <p class="src">来源：<a href="https://perq.sh/compare/agent-sandbox-credits-e2b-vs-daytona" target="_blank" rel="noopener">perq.sh 对比页</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="Blaxel Baseten $200 额度">
+        <div class="card-top"><h3><a href="https://blaxel.ai/pricing" target="_blank" rel="noopener">Blaxel（现 Baseten）— 最高 $200</a></h3></div>
+        <p class="get">最高 $200 额度 · Tier 0 可 10 并发沙盒 · 7 天 TTL · 待机恢复约 25ms</p>
+        <p class="desc">仅按内存计费 $0.041/GB·小时。</p>
+        <p class="how"><b>领法：</b>blaxel.ai/pricing 点 Start free。</p>
+        <div class="tags"><span class="tag kyc">是否要卡：定价页未写明 ⚠️</span><span class="tag deadline ok">额度发放后 1 年过期</span></div>
+        <p class="catch"><b>坑：</b>免费层不能申请提高配额。</p>
+        <p class="src">来源：<a href="https://blaxel.ai/pricing" target="_blank" rel="noopener">blaxel.ai/pricing</a> · <a href="https://perq.sh/packs/agent-infra-pack" target="_blank" rel="noopener">perq.sh</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="腾讯云轻量 WorkBuddy 0元">
+        <div class="card-top"><h3><a href="https://cloud.tencent.com/act/pro/lighthouseagent" target="_blank" rel="noopener">腾讯云轻量 — 0 元 1 个月</a></h3><span class="tag star">⭐ 国内可领</span></div>
+        <p class="get">2 核 2GB 4M 轻量服务器 1 个月 · 北京/上海/广州</p>
+        <p class="how"><b>领法：</b>在 WorkBuddy（仅个人版）里召唤「腾讯轻量云专家」，授权 + 完成 1 次有效对话，再到轻量 Agent 页领取。续费也有 0 元档（2c2G 或 4c4G3M，各 50 台/天）。另：<b>QClaw 用户迁移可免费领 1 个月 AI 型套餐，迁移成功再送 3 个月</b>。</p>
+        <div class="tags"><span class="tag kyc">大概率需腾讯云实名 ⚠️</span><span class="tag deadline soon">到 12/31 · 每天 00:00 刷新库存</span></div>
+        <p class="catch"><b>坑：</b>每日库存有限：新购 900 台、续费 50+50 台，先到先得。</p>
+        <p class="src">来源：<a href="https://developer.cloud.tencent.com/article/2727729" target="_blank" rel="noopener">腾讯云开发者社区</a> · <a href="https://cloud.tencent.com/act/pro/lighthouseagent" target="_blank" rel="noopener">活动页</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="switched.cloud 免费 VPS">
+        <div class="card-top"><h3><a href="https://switched.cloud/" target="_blank" rel="noopener">switched.cloud 免费 VPS</a></h3></div>
+        <p class="get">共享池最高 4 vCPU / 12GB / 50GB · root SSH · 容器内 Docker · 共享 IPv4 + 10 端口 · Debian 13</p>
+        <p class="how"><b>领法：</b>switched.cloud 用 Zaleris 账号登录。</p>
+        <div class="tags"><span class="tag nocard">未提绑卡</span><span class="tag deadline ok">长期</span></div>
+        <p class="catch"><b>坑：</b>前 3 天免费，之后要赚 Cloud Tokens（做问卷/点赞助链接，1 token = 1 天）续命；开机有广告；满员要排队；VM 成本是容器的 2 倍。</p>
+        <p class="src">来源：<a href="https://switched.cloud/" target="_blank" rel="noopener">switched.cloud</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="VPSFree.io 免费 VPS">
+        <div class="card-top"><h3><a href="https://vpsfree.io" target="_blank" rel="noopener">VPSFree.io 免费 VPS</a></h3></div>
+        <p class="get">1 vCPU（30%，AMD EPYC）· 192MB + 64MB swap · 3GB NVMe · 共享 IPv4 NAT 20 端口 · 100GB 流量 · 30Mbps · 阿姆斯特丹</p>
+        <p class="how"><b>领法：</b>vpsfree.io 只需邮箱。</p>
+        <div class="tags"><span class="tag nocard">无卡 · 无 KYC</span><span class="tag deadline soon">每次给 10 天 · 可续</span></div>
+        <p class="catch"><b>坑：</b>激活前和每次续期前都要走一小段赞助步骤（广告/优惠页）；每人 1 台；无客服；页面实时显示只剩 19 个名额；领取时不能挂 VPN/代理。</p>
+        <p class="src">来源：<a href="https://vpsfree.io" target="_blank" rel="noopener">vpsfree.io</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="AWS Amplify Basic 免费">
+        <div class="card-top"><h3><a href="https://aws.amazon.com/amplify/pricing/" target="_blank" rel="noopener">AWS Amplify（新版）— Basic $0</a></h3><span class="tag star">11/30 新上线</span></div>
+        <p class="get">Basic $0/月、无时间限制 · 最多 25 个应用 + 2 个后端 · 5 vCPU 小时 · 100GB 传输 · 100 万请求 · 每后端 1GB 数据库</p>
+        <p class="desc">用量到上限就暂停，<b>永远不会扣费</b>。</p>
+        <div class="tags"><span class="tag kyc">AWS 账号一般要卡/身份 ⚠️</span><span class="tag deadline ok">长期</span></div>
+        <p class="catch"><b>未证实：</b>有一则报道说社交登录注册 Basic 不用卡，未经核实。其他 AWS 服务（如 S3）另行计费。</p>
+        <p class="src">来源：<a href="https://aws.amazon.com/amplify/pricing/" target="_blank" rel="noopener">aws.amazon.com/amplify/pricing</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="InstaBox Memoh Codespaces Cloud Shell 沙盒">
+        <div class="card-top"><h3>免卡沙盒（不是正经 VPS）</h3></div>
+        <p class="get">InstaBox 4 核/8G microVM · Memoh 2 核/2G + Linux 桌面、500 积分/月 · GitHub Codespaces 60 核时/月 · Google Cloud Shell 约 50 小时/周</p>
+        <p class="how"><b>领法：</b>instabox.sh / memoh.ai 用 Google 或 GitHub 登录；Codespaces 在 github.com/features/codespaces。</p>
+        <div class="tags"><span class="tag nocard">无卡</span><span class="tag deadline ok">长期</span></div>
+        <p class="catch"><b>定位：</b>会话型/临时环境，适合跑代码试东西，不是常开的生产服务器。</p>
+        <p class="src">来源：<a href="https://vps-craft.com/free-vps" target="_blank" rel="noopener">vps-craft.com</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="netcup 优惠券 免费月">
+        <div class="card-top"><h3><a href="https://www.selfhost.computer/netcup-vps-voucher/" target="_blank" rel="noopener">netcup — VPS 首月免费券</a></h3></div>
+        <p class="get">VPS 1000/2000/4000/8000 G12.5 首月免费（一次性码，如 VPS 1000 的 <code class="code">6877nc17953606053</code>）</p>
+        <div class="code-row"><code class="code">36nc17911871180</code><button class="copy" data-copy="36nc17911871180">复制</button><span style="font-size:12.5px;color:var(--muted)">可复用：首单减 €5</span></div>
+        <p class="how"><b>领法：</b>selfhost.computer 的 netcup 券页（12/1 查过），一次性码被领完就点 “NEXT CODE”。</p>
+        <div class="tags"><span class="tag cardreq">注册要付款方式</span><span class="tag deadline soon">一次性码手快有</span></div>
+        <p class="catch"><b>坑：</b>仅限新客户；据 X 帖，免费月需要签 12 个月合约。一次性码大概率已被领走，当抽奖试。</p>
+        <p class="src">来源：<a href="https://www.selfhost.computer/netcup-vps-voucher/" target="_blank" rel="noopener">selfhost.computer</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="AccuWebHosting Windows VPS 首月免费">
+        <div class="card-top"><h3>AccuWebHosting — Windows VPS 首月免费</h3></div>
+        <p class="get">1 核 / 1GB / 40GB SSD / 500GB 流量 · Windows</p>
+        <div class="tags"><span class="tag kyc">帖子称无卡 · 单来源未验证 ⚠️</span><span class="tag deadline soon">11/30 发帖</span></div>
+        <p class="catch"><b>坑：</b>之后 $14.97/月，领了记得设取消提醒。仅一条 X 帖来源，未独立核实。</p>
+        <p class="src">来源：<a href="https://x.com/xiaoguodunzhou/status/2127249537446334718" target="_blank" rel="noopener">X 帖子</a></p>
+      </article>
+
+      <article class="card soldout" data-cat="vps" data-name="Ascsonoway 免费 VPS 售罄">
+        <div class="card-top"><h3>Ascsonoway 免费 VPS</h3><span class="tag warn">❌ 已抢光</span></div>
+        <p class="get">1 核 / 512MB / 16GB · 纯 IPv6 · 邮箱注册无卡 · 30 天免费续期</p>
+        <p class="catch">最后一批 250 台 3.5 小时抢完（11/29），下一批时间未知，现在别追。</p>
+        <p class="src">来源：<a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日羊毛 digest #263</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="Nodaroo 免费 VPS">
+        <div class="card-top"><h3><a href="https://x.com/lwssfxhj/status/2128157433210278072" target="_blank" rel="noopener">Nodaroo — 免费 VPS</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">2 核 / 4GB / 50GB NVMe · 美国洛杉矶 · 最高 10Gbps · 独立 IPv6，IPv4 用积分兑换</p>
+        <p class="how"><b>领法：</b>用 Discord 登录申请。</p>
+        <div class="tags"><span class="tag nocard">无卡</span><span class="tag deadline ok">长期 · 无截止时间</span></div>
+        <p class="catch"><b>坑：</b>单一 X 来源，未验证。<b>⚠️ 补充（2026-12-04 LINUX DO 帖子）：</b>免费 IPv6 库存不定期放出、时有时无；有用户反映机器被删且无邮件通知；部分用户称 IPv6 需 500 积分（说法不一）。新小商家，随时可能回收，不要放重要业务。<b>补充（2026-12-05）：</b>社区转述管理确认，已开出来的机器能保证用到 2026-01-08 前，之后能否继续白嫖看商家续费情况；免费 IPv6 库存仍不定期放出。</p>
+        <p class="src">来源：<a href="https://x.com/lwssfxhj/status/2128157433210278072" target="_blank" rel="noopener">X 帖子</a> · <a href="https://linux.do/t/topic/3298994" target="_blank" rel="noopener">linux.do 帖子</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="NodeSupport 免费香港 VPS">
+        <div class="card-top"><h3><a href="https://github.com/NodeSeekDev/NodeSupport" target="_blank" rel="noopener">NodeSupport — 免费香港 VPS</a></h3></div>
+        <p class="get">NodeSeek 与 YxVM 的赞助计划：博客月 300 UV 起可申请 1 核/767MB；500/1000/2000 UV 对应 1 核/1G、2 核/2G、4 核/4G；开源项目 200 Star 起</p>
+        <p class="how"><b>领法：</b>按 GitHub 仓库说明提交申请；域名须满半年，访客须为真人流量。</p>
+        <div class="tags"><span class="tag kyc">需博客或开源项目</span><span class="tag deadline ok">长期计划</span></div>
+        <p class="catch"><b>坑：</b>需要有博客或开源项目，不适合所有人。</p>
+        <p class="src">来源：<a href="https://github.com/NodeSeekDev/NodeSupport" target="_blank" rel="noopener">GitHub — NodeSeekDev/NodeSupport</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="RareCloud 10美元 额度码 BF26">
+        <div class="card-top"><h3>RareCloud — $10 免费额度码</h3><span class="tag warn">未验证</span></div>
+        <div class="code-row"><code class="code">BF26-YS5G-DN66</code><button class="copy" data-copy="BF26-YS5G-DN66">复制</button><span style="font-size:13px">$10 免费额度，限 10 人</span></div>
+        <p class="get">$10 免费额度，先到先得；另黑五半价延期：KVM 年付 5 折循环</p>
+        <p class="how"><b>领法：</b>在 RareCloud 下单/账户里填码。</p>
+        <div class="tags"><span class="tag deadline soon">限 10 人 · 半价延期截止未写</span></div>
+        <p class="catch"><b>坑：</b>码可能已领完，未验证。</p>
+        <p class="src">来源：<a href="https://x.com/VPSLabHQ/status/2128246860955705787" target="_blank" rel="noopener">X 帖子</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="联通云 AI 云桌面 0元">
+        <div class="card-top"><h3><a href="https://www.aipromonow.com/en/promos/cucloud-ai-desktop-free-month-token-plan-lite" target="_blank" rel="noopener">联通云 — AI 云桌面 0 元 1 个月</a></h3><span class="tag star">⭐ 国内可领</span></div>
+        <p class="get">新客 0 元 1 个月 · 4 核/8G/80GB 云桌面 · 预置千问办公 · 附 Token Plan Lite（每月 600 万 token）</p>
+        <p class="how"><b>领法：</b>在联通云活动页以新客身份下单。</p>
+        <div class="tags"><span class="tag kyc">需实名认证</span><span class="tag deadline soon">到 2026-12-31 · 限量 5000 份</span></div>
+        <p class="catch"><b>坑：</b>用户反馈开通不稳定，有人下单后无法开通。</p>
+        <p class="src">来源：<a href="https://www.aipromonow.com/en/promos/cucloud-ai-desktop-free-month-token-plan-lite" target="_blank" rel="noopener">aipromonow.com</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="中国电信 TeleAgent 云电脑">
+        <div class="card-top"><h3><a href="https://linux.do/t/topic/3201913" target="_blank" rel="noopener">中国电信 TeleAgent — 免费云电脑</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">免费云电脑 4 核/8G · 送 6000 积分（首登 3000，有效期至 2027 年 2 月；另 3000 为本月赠礼）</p>
+        <p class="how"><b>领法：</b>手机号登录领取。</p>
+        <div class="tags"><span class="tag nocard">不用绑卡</span><span class="tag deadline ok">页面显示长期有效</span></div>
+        <p class="catch"><b>坑：</b>用户反馈两极，有人领到能用，有人一直连接失败或服务异常，未验证。</p>
+        <p class="src">来源：<a href="https://linux.do/t/topic/3201913" target="_blank" rel="noopener">linux.do 帖子</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="FreeVPSHostings Learner 试用">
+        <div class="card-top"><h3><a href="https://freevpshostings.com/free-vps-trial/" target="_blank" rel="noopener">FreeVPSHostings — Learner 7 天试用</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">7 天托管 WordPress 试用 · 500MB SSD · 送 freevps.xyz 子域名</p>
+        <p class="how"><b>领法：</b>仅邮箱注册。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline soon">试用 7 天</span></div>
+        <p class="catch"><b>坑：</b>无 root、无 SSH，不能装应用 —— 不是真正 VPS；小商家，未验证。</p>
+        <p class="src">来源：<a href="https://freevpshostings.com/free-vps-trial/" target="_blank" rel="noopener">freevpshostings.com</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="Cloudways 3天试用 TREAT26">
+        <div class="card-top"><h3><a href="https://alexwebhosting.com/free-vps/" target="_blank" rel="noopener">Cloudways — 3 天免费试用</a></h3></div>
+        <div class="code-row"><code class="code">TREAT26</code><button class="copy" data-copy="TREAT26">复制</button><span style="font-size:13px">首 4 个月 4 折</span></div>
+        <p class="get">免绑卡托管主机试用（非 VPS，无 root）</p>
+        <p class="how"><b>领法：</b>在 Cloudways 注册开通试用；付费时可用码 TREAT26。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline soon">试用仅 3 天</span></div>
+        <p class="catch"><b>坑：</b>试用仅 3 天（有来源称 5 天，说法不一）。</p>
+        <p class="src">来源：<a href="https://alexwebhosting.com/free-vps/" target="_blank" rel="noopener">alexwebhosting.com</a></p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="RackNerd AdminBolt 免费 VPS 抽奖">
+        <div class="card-top"><h3><a href="https://servernewshub.com/free-vps-no-credit-card-2026/" target="_blank" rel="noopener">RackNerd / AdminBolt — 免费 VPS 抽奖</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">抽 3 核/4GB/60GB/7TB VPS，12 个月</p>
+        <p class="how"><b>领法：</b>LowEndTalk 会员参与抽奖，分批发放。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline soon">抽奖 · 分批发放</span></div>
+        <p class="catch"><b>坑：</b>抽奖性质，中奖率不明，未验证。</p>
+        <p class="src">来源：<a href="https://servernewshub.com/free-vps-no-credit-card-2026/" target="_blank" rel="noopener">servernewshub.com</a></p>
+      </article>
+
+      <article class="card top" data-cat="vps nocard" data-name="ModelScope 魔搭 Notebook 免费云主机">
+        <div class="card-top"><h3><a href="https://www.modelscope.cn/" target="_blank" rel="noopener">ModelScope 魔搭 Notebook — 免费云主机</a></h3><span class="tag star">⭐ 长期免费</span></div>
+        <p class="get">8 核 CPU / 32GB 内存云开发机长期免费 · 100GB 持久存储（/mnt/workspace，重启不丢）；新账号一次性送 36 小时 NVIDIA A10 GPU（24GB 显存，单次最长 10 小时，闲置 1 小时自动关停）；每天登录送 200 魔粒、绑定阿里云账号再加 50 魔粒（当日有效），可调 Qwen、DeepSeek、GLM 等模型 API</p>
+        <p class="how"><b>领法：</b>modelscope.cn 注册，绑定阿里云账号（需实名认证），进「我的 Notebook」选 CPU 或 GPU 环境启动。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag kyc">需实名认证（绑定阿里云）</span><span class="tag deadline ok">无固定截止 · 长期免费档</span></div>
+        <p class="catch"><b>坑：</b>GPU 36 小时是一次性赠送（个别文章称按月送，以官方为准），用完即止；无公网入方向端口，不适合当常驻服务器；HuggingFace 在环境内被墙。</p>
+        <p class="src">来源：<a href="https://article.juejin.cn/post/7708766405819088946" target="_blank" rel="noopener">掘金文章</a> · <a href="https://onehack.st/t/a-free-linux-box-with-a-24gb-gpu-dessert-no-card-no-rent/327199" target="_blank" rel="noopener">onehack.st</a> · <a href="https://www.modelscope.cn/" target="_blank" rel="noopener">官网 modelscope.cn</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="ALAVPS 120天免费 VPS 内测">
+        <div class="card-top"><h3>ALAVPS — 120 天免费 VPS 内测</h3><span class="tag warn">未验证</span></div>
+        <p class="get">官网标价 $0 · 2 核 CPU、最高 8GB DDR5 内存、128GB NVMe、1Gbps、独立 IPv4 + IPv6，KVM 与完整 Root 权限；免费档只提供 Ubuntu、Debian、AlmaLinux</p>
+        <p class="how"><b>领法：</b>官网申请制。</p>
+        <div class="tags"><span class="tag kyc">验证阶段可能需要信用卡 ⚠️</span><span class="tag deadline soon">内测 120 天 · 未写具体结束日</span></div>
+        <p class="catch"><b>坑：</b>新小商家，单一 X 来源，未验证。</p>
+        <p class="src">来源：<a href="https://x.com/Su6689/status/2128300102142083293" target="_blank" rel="noopener">X 帖子</a></p>
+      </article>
+
+      <article class="card soldout" data-cat="vps nocard" data-name="Leaflow Fleet 多机管理 FLEET-LDO-W1 已过期">
+        <div class="card-top"><h3><a href="https://linux.do/t/topic/3302673" target="_blank" rel="noopener">Leaflow Fleet — 多机管理工作台</a></h3><span class="tag warn">❌ 已过期</span></div>
+        <div class="code-row"><code class="code">FLEET-LDO-W1</code><button class="copy" data-copy="FLEET-LDO-W1">复制</button><span style="font-size:13px">兑 1 个月 Pro</span></div>
+        <p class="get">免费版永久免费、不限机器台数与分组，自带探针墙与 1 路全球 443 中继；Pro 兑换码可兑 1 个月 Pro</p>
+        <p class="desc"><b>注意：</b>这是管理多台 VPS 的免费工具，<b>不是 VPS 本身</b>。</p>
+        <p class="how"><b>领法：</b>登录后进「设置 → 套餐与账单 → 使用兑换码」输入 FLEET-LDO-W1。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag warn">❌ 已过期（码首批 15 份，约 2026-12-06 12:57 到期）</span></div>
+        <p class="catch"><b>已过期：</b>兑换码 FLEET-LDO-W1 首批 15 份已于约 2026-12-06 12:57 到期。<b>原坑：</b>首批仅 15 份，大概率已抢完；发帖人称中午 12:05 已补一批，今晚 20:15 帖子楼下还有一批新口令，本次核查时（20:03）尚未发布，可蹲一下。默认不自动续费。</p>
+        <p class="src">来源：<a href="https://linux.do/t/topic/3302673" target="_blank" rel="noopener">linux.do 帖子</a>（2026-12-04 12:57 发帖）</p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="HeavenCloud 免费服务器">
+        <div class="card-top"><h3>HeavenCloud — 免费服务器</h3><span class="tag warn">未验证</span></div>
+        <p class="get">美国 Ashburn 节点 · 356MB 内存 / 20% CPU / 715MB 硬盘</p>
+        <p class="how"><b>领法：</b>加 Discord 领取；每 7 天续期一次。</p>
+        <div class="tags"><span class="tag nocard">不绑卡</span><span class="tag deadline soon">每 7 天续期</span></div>
+        <p class="catch"><b>坑：</b>配置很小，只适合练手；单一聚合转述来源，未验证。</p>
+        <p class="src">来源：<a href="https://x.com/gshota666/status/2129100456492454023" target="_blank" rel="noopener">X 帖子</a>（经 VPS 聚合第 311 期转述）</p>
+      </article>
+
+      <article class="card" data-cat="vps nocard" data-name="NatBox 免费 VPS 试用 1 个月">
+        <div class="card-top"><h3><a href="https://my.natbox.io/free-trial/claim" target="_blank" rel="noopener">NatBox — 免费 VPS 试用 1 个月</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">256MB 内存 · 3GB SSD · 5 个 IPv4 端口 · /80 IPv6 · 欧洲 Contabo 机房 · 试用 1 个月</p>
+        <p class="how"><b>领法：</b>兑换码在 Telegram 频道 <a href="https://t.me/natboxio" target="_blank" rel="noopener">t.me/natboxio</a> 小批量放出，码以图片形式发布；拿到码后到 <a href="https://my.natbox.io/free-trial/claim" target="_blank" rel="noopener">my.natbox.io/free-trial/claim</a> 领取，仅邮箱注册。</p>
+        <div class="tags"><span class="tag nocard">免绑卡 · 免证件 · 免手机号</span><span class="tag deadline soon">每账号限领 1 台 · 不可续期</span></div>
+        <p class="catch"><b>坑：</b>极难抢到，基本靠运气/蹲点，抢不到是常态——每批通常只放 1–2 台，1–3 分钟就抢光，要盯频道公告提前蹲守。</p>
+        <p class="src">来源：<a href="https://lowendtalk.com/discussion/224598/three-weeks-chasing-natbox-039-s-free-vps-an-honest-field-report-on-the-claim-process" target="_blank" rel="noopener">LowEndTalk 实测帖</a></p>
+      </article>
+
+    </div>
+
+    <h3 style="margin:22px 0 10px;font-size:16px">低价年付（不是免费，黑五余温还在）</h3>
+    <div class="rows">
+      <div class="row" data-cat="vps" data-name="DediRock 年付"><span class="rn">DediRock</span><span class="rg">2GB KVM <b>$12.88/年</b>（1 核/2GB/30GB/2TB，纽约/洛杉矶）</span><span class="rc">3–5 天交付，续费价未注明。<a href="https://lowendtalk.com/discussion/224003/dedirocks-2nd-annual-black-friday-deals-let-scavenger-hunt-1000-cash-prize" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
+      <div class="row" data-cat="vps" data-name="D4 Networks 每日特价"><span class="rn">D4 Networks</span><span class="rg">12 月每日一deal，第 1 天：2GB <b>$28/年</b>，流量 <b>2TB/月</b>，续费同价 $28/年已确认，每地 10 台（纽约/达拉斯/阿姆斯特丹）</span><span class="rc">⚠️ 纠正：公告称 4TB 流量，官方配置页实测为 2TB/月。码 <code class="code">I9BK22TZ4R</code> <button class="copy" data-copy="I9BK22TZ4R">复制</button> <a href="https://lowendtalk.com/discussion/224365/d4-networks-december-to-remember-kvm-from-28-usd-a-year-a-new-deal-every-day-nyc-dallas-ams" target="_blank" rel="noopener">LowEndTalk →</a> <a href="https://www.waikey.com/vps-offers/d4-networks-december-to-remember-kvm-28-year/" target="_blank" rel="noopener">waikey →</a></span></div>
+      <div class="row" data-cat="vps" data-name="DeluxHost 网络星期一"><span class="rn">DeluxHost</span><span class="rg">Cyber Monday <b>€5/年</b> 起（ALPHA 1 核/512MB/5GB，纯 IPv6）</span><span class="rc">库存有限。<a href="https://lowendtalk.com/discussion/224264/deluxhost-cyber-monday-is-here-4-new-vps-series-from-5-year-ryzen-7950x-intel-xeon-nl" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
+      <div class="row" data-cat="vps" data-name="SmartHost 特价"><span class="rn">SmartHost</span><span class="rg"><b>$10.95/年</b>（1 核/1GB/10GB NVMe/1TB，港/新/日）；Ryzen 9900X $15.95/年</span><span class="rc">9900X 码 <code class="code">BF2026-VCXV</code> <button class="copy" data-copy="BF2026-VCXV">复制</button> 到 12/15。<a href="https://lowendtalk.com/discussion/224205/sizzling-hot-smarthost-cyber-week-sale-ryzen-9900x-blowout-giveaways" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
+      <div class="row" data-cat="vps" data-name="CentrixNodes 75折"><span class="rn">CentrixNodes</span><span class="rg">75% off，VPS $0.64/月起 / $10/年（1 核/1GB/10GB/20TB）</span><span class="rc">码 <code class="code">BF75</code> <button class="copy" data-copy="BF75">复制</button> <a href="https://lowendtalk.com/discussion/224160/us-black-friday-cyber-monday-vps-from-0-64-mo-75-off-vps-10-yr-vps-dedis-from-40-mo" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
+      <div class="row" data-cat="vps" data-name="SurferCloud 试用"><span class="rn">SurferCloud</span><span class="rg">试用 $9.9/年（1 核/1GB/40GB/200GB 出站）；首购 $2.9/月</span><span class="rc">⚠️ 续费涨价：年付续 $48/年，月付续 $7.5/月。<a href="https://www.surfercloud.com/zh/promos/ulighthost" target="_blank" rel="noopener">活动页 →</a></span></div>
+      <div class="row" data-cat="vps" data-name="CubePath 五折"><span class="rn">CubePath</span><span class="rg">弗吉尼亚新机房全场 5 折，整个 12 月（仅共享 CPU 通用型）</span><span class="rc"><a href="https://lowendtalk.com/discussion/224320/new-virginia-location-us-east-50-off-general-purpose-vps-all-december" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
+      <div class="row" data-cat="vps" data-name="Guhya 九折"><span class="rn">Guhya</span><span class="rg">云主机 9 折（转售 Akamai/DO/Hetzner/UpCloud/Vultr）</span><span class="rc">码 <code class="code">GUHYABFCLOUD</code> <button class="copy" data-copy="GUHYABFCLOUD">复制</button> 到 12/31。<a href="https://x.com/VPSLabHQ/status/2127749562370859238" target="_blank" rel="noopener">X 帖子 →</a></span></div>
+      <div class="row" data-cat="vps" data-name="Oracle Always Free 警告"><span class="rn">⚠️ Oracle 提醒</span><span class="rg">Always Free ARM 已在 6/15 砍半到 <b>2 OCPU / 12GB</b>；闲置 7 天（CPU P95/网络/内存都 &lt;20%）可能被回收</span><span class="rc">且注册要卡。<a href="https://x.com/0xjackkk/status/2127242062689181770" target="_blank" rel="noopener">X 帖子 →</a></span></div>
+      <div class="row" data-cat="vps" data-name="ChicagoServers 黑五延期 50forlife2026"><span class="rn">ChicagoServers</span><span class="rg">黑五延期：全场 KVM <b>5 折循环</b>，<b>$2.50/月起</b>（洛杉矶、阿姆斯特丹、迈阿密、达拉斯、纽约；芝加哥 $5.00/月起），续费同价；Ryzen 9950X 独享核心 + NVMe，不限流量</span><span class="rc">码 <code class="code">50forlife2026</code> <button class="copy" data-copy="50forlife2026">复制</button> 只限新单；截止时间未注明；未验证（经 VPS 聚合第 309 期转述）。<a href="https://x.com/VPSLabHQ/status/2129018027999956999" target="_blank" rel="noopener">X 帖子 →</a></span></div>
+    </div>
+  </section>
+
+  <!-- ============ DOMAINS ============ -->
+  <section data-sec="domain">
+    <div class="sec-head"><h2>域名优惠</h2><span>黑五尾巴，多数 12/4 就结束</span></div>
+    <div class="grid">
+
+      <article class="card soldout" id="spaceship" data-cat="domain" data-name="Spaceship .com 3.60 已过期">
+        <div class="card-top"><h3><a href="https://gauravtiwari.org/deal/spaceship-coupon-code/" target="_blank" rel="noopener">Spaceship — .com $3.60</a></h3><span class="tag warn">❌ 已过期</span></div>
+        <div class="code-row"><code class="code">COM67</code><button class="copy" data-copy="COM67">复制</button><span style="font-size:13px">.com 首年 $3.60（原价 $10.38）</span></div>
+        <p class="desc">其他：.shop $0.70、.site $0.98、.xyz $0.75、.net $4.78（码 <b>NET19</b>）、.io $14.98（码 <b>IO85</b>）、.si $6.48（码 <b>SIREGSPS26</b>）。</p>
+        <div class="tags"><span class="tag warn">❌ 已过期（2026-12-04 截止）</span></div>
+        <p class="catch"><b>已过期：</b>活动已于 2026-12-04 截止。<b>原坑：</b>每人每码限 1 个，仅限新注册，溢价域名除外；续费 $10.68 + $0.20 ICANN 费。</p>
+        <p class="src">来源：<a href="https://gauravtiwari.org/deal/spaceship-coupon-code/" target="_blank" rel="noopener">gauravtiwari.org</a></p>
+      </article>
+
+      <article class="card soldout" id="namecheap" data-cat="domain" data-name="Namecheap 黑五游戏 已过期">
+        <div class="card-top"><h3><a href="https://www.namecheap.com/domain-web-hosting-ssl-deals/black-friday/?gad_campaignid=21157567187" target="_blank" rel="noopener">Namecheap — 黑五 Games，最高 99% off</a></h3><span class="tag warn">❌ 已过期</span></div>
+        <div class="code-row"><code class="code">THEGAMESTLD26</code><button class="copy" data-copy="THEGAMESTLD26">复制</button><span style="font-size:13px">域名码，最多 5 个</span></div>
+        <p class="desc">.com $8.98、.org $6.48、.net $10.98、.shop 99% off、.online 98% off、.xyz 94% off。转入码 <b>THEGAMESDTR26</b>（.com $10.98）；新客 .com $6.48 码 <b>NEWCOM648</b>（限 1 个）；主机码 <b>THEGAMESHOST26</b> 最高 80% off。</p>
+        <div class="tags"><span class="tag warn">❌ 已过期（2026-12-05 12:59 CST 截止）</span></div>
+        <p class="catch"><b>已过期：</b>活动已于 2026-12-05 12:59 CST（12/4 23:59 ET）截止。<b>原坑：</b>仅首年，续费原价。12/1 有 DontPayFull 用户确认可用。</p>
+        <p class="src">来源：<a href="https://hostadvice.com/hosting-company/namecheap-coupons/namecheap-domain-coupon/" target="_blank" rel="noopener">hostadvice</a> · <a href="https://bloggerspassion.com/namecheap-promo-code/" target="_blank" rel="noopener">bloggerspassion</a></p>
+      </article>
+
+      <article class="card soldout" id="porkbun" data-cat="domain" data-name="Porkbun 黑五 已过期">
+        <div class="card-top"><h3>Porkbun — 黑五 $1.03 起</h3><span class="tag warn">❌ 已过期</span></div>
+        <div class="code-row"><code class="code">PIGGYBFCM26</code><button class="copy" data-copy="PIGGYBFCM26">复制</button><span style="font-size:13px">额外减 $1（限 1 个注册）</span></div>
+        <p class="desc">.asia $1.03、.xyz $1.29、.bond/.cyou/.cfd/.sbs $1.28、.shop/.blog $2.06、.co $2.37、.org $7.98、.tech $6.99、.io $20.91。</p>
+        <div class="tags"><span class="tag warn">❌ 已过期（2026-12-04 23:59 UTC 截止，即 2026-12-05 07:59 CST）</span></div>
+        <p class="catch"><b>已过期：</b>黑五特价已于 2026-12-04 23:59 UTC（即 2026-12-05 07:59 CST）截止。<b>原坑：</b>仅首年，续费原价（比如 .bar 续费 $52.01）；<b>.com 没打折</b>，日常价 $11.81。</p>
+        <p class="src">来源：<a href="https://hoardads.com/deals" target="_blank" rel="noopener">hoardads.com</a>（Porkbun 黑五页）</p>
+      </article>
+
+      <article class="card" data-cat="domain" data-name="Hostinger .com 0.01">
+        <div class="card-top"><h3>Hostinger — .com 首年 $0.01</h3></div>
+        <p class="get">.com 首年 $0.01（原价 $19.99）</p>
+        <div class="tags"><span class="tag deadline soon">到 12/14</span></div>
+        <p class="catch"><b>坑：</b>只有首年便宜，续费是陷阱，买前先看续费价。仅二手来源。</p>
+        <p class="src">来源：<a href="https://smartwp.com/wordpress-black-friday-deals/" target="_blank" rel="noopener">smartwp.com</a></p>
+      </article>
+
+      <article class="card" id="domain-com" data-cat="domain" data-name="Domain.com 7折">
+        <div class="card-top"><h3>Domain.com — 7 折</h3></div>
+        <div class="code-row"><code class="code">NSDOMAINS30</code><button class="copy" data-copy="NSDOMAINS30">复制</button><span style="font-size:13px">.com/.net/.org/.info/.biz/.us 减 30%</span></div>
+        <p class="desc">全站 30% 码 <b>Y7W</b> / <b>CC9</b>（11/23–12/7）；新注册 .com/.net/.org/.info/.biz/.us 送免费 .online。</p>
+        <div class="tags"><span class="tag deadline soon">CC9/Y7W 到 12/7</span></div>
+        <p class="catch"><b>坑：</b>续费自动扣款；溢价域名除外。</p>
+        <p class="src">来源：<a href="https://hostadvice.com/hosting-company/domain-com-coupons/domain-com-domain-coupons/" target="_blank" rel="noopener">hostadvice</a> · <a href="https://voucheralarm.com/us/shop/domain-com/" target="_blank" rel="noopener">voucheralarm</a></p>
+      </article>
+
+      <article class="card" data-cat="domain" data-name="Guhya 域名 7.63">
+        <div class="card-top"><h3>Guhya — .com $7.63</h3></div>
+        <div class="code-row"><code class="code">GUHYABFD</code><button class="copy" data-copy="GUHYABFD">复制</button><span style="font-size:13px">注册/转入 9 折，.com 首年 $7.63</span></div>
+        <div class="tags"><span class="tag deadline ok">到 12/31</span></div>
+        <p class="catch">转售商，单一 X 来源。</p>
+        <p class="src">来源：<a href="https://x.com/VPSLabHQ/status/2127749562370859238" target="_blank" rel="noopener">X 帖子</a></p>
+      </article>
+
+      <article class="card" data-cat="domain" data-name="DreamHost 域名折扣">
+        <div class="card-top"><h3>DreamHost — 域名大促</h3></div>
+        <p class="get">.com 63% off · .net 75% off · .online 96% off；主机 $1.99/月起含免费域名</p>
+        <div class="tags"><span class="tag deadline soon">黑五/Cyber Week · 未给确切结束日</span></div>
+        <p class="catch">仅限新注册，续费原价。</p>
+        <p class="src">来源：<a href="https://hostadvice.com/hosting-company/dreamhost-coupons/dreamhost-black-friday-coupon/" target="_blank" rel="noopener">hostadvice</a></p>
+      </article>
+
+      <article class="card soldout" data-cat="domain nocard" data-name="Namefi 免费域名 SHANGHAI 已过期">
+        <div class="card-top"><h3>Namefi — 免费域名（码 SHANGHAI）</h3><span class="tag warn">❌ 已过期</span></div>
+        <div class="code-row"><code class="code">SHANGHAI</code><button class="copy" data-copy="SHANGHAI">复制</button><span style="font-size:13px">首年 $0</span></div>
+        <p class="get">.me、.xyz、.site、.space、.online、.cv、.work、.live、.buzz、.club 首年 $0，结账显示 No payment required</p>
+        <p class="how"><b>领法：</b>namefi.io 新账号登录后搜索域名、加入购物车，输入兑换码 SHANGHAI，首年总价变 $0 后下单。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag warn">❌ 已过期（2026-12-04 实测）</span></div>
+        <p class="catch"><b>已过期：</b>2026-12-04 用户在 fatacy.me 结账页实测：码已过期，总价仍显示 $9.11。<b>原坑：</b>.me 续费约 $16.86/年，记得关闭自动续费；仅新账号可用。聚合页实测 .me 从 $1.81 变 $0，非官方核实。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Namefi 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="domain" data-name="Namecheap 学生免费 me 域名">
+        <div class="card-top"><h3>Namecheap — 学生免费 .me 域名</h3></div>
+        <p class="get">1 年免费 .me 域名 + SSL 证书（GitHub Student Developer Pack 成员专享）</p>
+        <p class="how"><b>领法：</b>通过 GitHub 学生包在 nc.me 领取。</p>
+        <div class="tags"><span class="tag kyc">仅学生</span><span class="tag deadline ok">无固定截止 · 长期学生福利</span></div>
+        <p class="catch"><b>坑：</b>续费按正常价。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Namecheap 学生条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="domain nocard" data-name="CodeHost 免费 .cv 域名 CODEHOST">
+        <div class="card-top"><h3><a href="https://codehost.in" target="_blank" rel="noopener">CodeHost — 免费 .cv 域名首年</a></h3></div>
+        <div class="code-row"><code class="code">CODEHOST</code><button class="copy" data-copy="CODEHOST">复制</button><span style="font-size:13px">.cv 首年全免</span></div>
+        <div class="code-row"><code class="code">CODEHOST1</code><button class="copy" data-copy="CODEHOST1">复制</button><span style="font-size:13px">备用码（主码不行时换这个）</span></div>
+        <p class="get">在 codehost.in 注册 .cv 域名，首年费用全免；实测订单总价 Rs.0.00、无需付款</p>
+        <p class="how"><b>领法：</b>在 codehost.in 注册 .cv 域名，结账时输入兑换码 CODEHOST（全大写）；不行换备用码 CODEHOST1。</p>
+        <div class="tags"><span class="tag nocard">免绑卡 · 无需付款</span><span class="tag deadline ok">无固定截止 · 先到先得</span></div>
+        <p class="catch"><b>坑：</b>续费约 Rs.1,060.82/年，记得关自动续费。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in</a> · <a href="https://iterm.today/en/offer/codehost-free-cv-domain-1-year/" target="_blank" rel="noopener">iterm.today</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ AI / CODES ============ -->
+  <section data-sec="ai">
+    <div class="sec-head"><h2>兑换码 / AI 额度</h2><span>先是马上过期的，再是带码的，最后是免码注册送</span></div>
+    <div class="grid">
+
+      <article class="card soldout" id="swarms" data-cat="ai" data-name="Swarms Cloud SWARMSFLASH 已过期">
+        <div class="card-top"><h3>Swarms Cloud — $15 额度</h3><span class="tag warn">❌ 已过期</span></div>
+        <div class="code-row"><code class="code">SWARMSFLASH</code><button class="copy" data-copy="SWARMSFLASH">复制</button></div>
+        <p class="get">$15 新号启动额度（每号 1 次）；另有充值 +20% 赠送、Pro/Premium 5 折 3 个月</p>
+        <p class="how"><b>领法：</b>注册 Swarms Cloud 后在 Settings 里填码。</p>
+        <div class="tags"><span class="tag warn">❌ 已于 2026-12-02 过期</span></div>
+        <p class="catch"><b>坑：</b>领额度不用付款；充值/升级是否要卡未知。</p>
+        <p class="src">来源：<a href="https://aiymao.com/guides/swarms-cloud-black-friday-2026-guide/" target="_blank" rel="noopener">aiymao.com</a></p>
+      </article>
+
+      <article class="card soldout" id="qwenwork" data-cat="ai" data-name="QwenWork MiniMax 免费 已过期">
+        <div class="card-top"><h3>QwenWork — MiniMax M3.1 Flash 免费</h3><span class="tag warn">❌ 已过期</span></div>
+        <p class="get">产品内 MiniMax M3.1 Flash 免费用，不扣积分（个人版 + 企业标准版）</p>
+        <p class="how"><b>领法：</b>在 QwenWork 客户端里选这个模型即可。</p>
+        <div class="tags"><span class="tag warn">❌ 已于 2026-12-02 23:59 CST 过期（11/26 开始）</span></div>
+        <p class="catch"><b>坑：</b>其他模型照常扣积分；国际版不在活动内。</p>
+        <p class="src">来源：<a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang 月度清单</a></p>
+      </article>
+
+      <article class="card" id="openference" data-cat="ai nocard" data-name="Openference 免费 API 通道">
+        <div class="card-top"><h3><a href="https://openference.com/free-ai-api" target="_blank" rel="noopener">Openference — 免费 API 通道</a></h3><span class="tag warn">GLM 已过期</span></div>
+        <p class="get">GLM-5.3-Flash-Free <b>已过期</b>（官方写 free through 2026-12-04 UTC，即 2026-12-05 08:00 CST 截止）；DeepSeek-V4.1-Flash-1017-Free 免费至 2026-12-31 不变；OFL-26B-Uncensored-Free 也是 $0</p>
+        <div class="tags"><span class="tag warn">❌ GLM 已过期（2026-12-05 08:00 CST）</span><span class="tag deadline soon">DeepSeek/OFL 到 12/31 UTC</span></div>
+        <p class="catch"><b>坑：</b>免费档账号需账上有至少 $1 余额（不扣费）才能调用免费模型；仅支持流式，非流式请求报 400。</p>
+        <p class="src">来源：<a href="https://openference.com/free-ai-api" target="_blank" rel="noopener">openference.com</a> · <a href="https://docs.openference.com/billing/plans" target="_blank" rel="noopener">文档</a></p>
+      </article>
+
+      <article class="card soldout" id="opper" data-cat="ai nocard" data-name="Opper Kolibri 已过期">
+        <div class="card-top"><h3><a href="https://opper.ai/aleph-alpha/kolibri-1-1" target="_blank" rel="noopener">Opper × Aleph Alpha — Kolibri 1.1 免费一周</a></h3><span class="tag warn">❌ 已过期</span></div>
+        <p class="get">Kolibri 1.1（75B，262K 上下文）输入输出 $0，持续 1 周</p>
+        <div class="tags"><span class="tag nocard">无卡 · 无预付</span><span class="tag warn">❌ 已过期（2026-12-07 08:00 CST 已截止）</span></div>
+        <p class="catch"><b>已过期：</b>活动已于 2026-12-07 08:00 CST（12/7 00:00 UTC）截止。<b>原坑：</b>Kolibri 1.1 本身免费；调用 premium 模型需绑卡。</p>
+        <p class="src">来源：<a href="https://opper.ai/aleph-alpha/kolibri-1-1" target="_blank" rel="noopener">opper.ai</a></p>
+      </article>
+
+      <article class="card soldout" id="devin" data-cat="ai nocard" data-name="Devin SWE-2 Flash 免费 已过期">
+        <div class="card-top"><h3>Devin — SWE-2 Flash 免费</h3><span class="tag warn">❌ 已过期</span></div>
+        <p class="get">Cognition 的 SWE-2 Flash 编程模型在 Devin Desktop 与 Devin CLI 免费使用（Free 计划 Medium 档）</p>
+        <p class="how"><b>领法：</b>在 Devin Desktop 或 Devin CLI 里用 Free 计划选 SWE-2 Flash 即可。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag warn">❌ 已过期（免费至 2026-12-05 02:00 CST）</span></div>
+        <p class="catch"><b>已过期：</b>官方文档确认免费至 2026-12-04 18:00 UTC（即 2026-12-05 02:00 CST），已结束；primekhatab 也已下架该条目。<b>原坑：</b>High / Max 档需付费；不含 Devin 云端会话。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Devin 条目）</a></p>
+      </article>
+
+      <article class="card" id="zcode" data-cat="ai urgent" data-name="ZCode 1亿 GLM-5.4 tokens">
+        <div class="card-top"><h3>ZCode — 1 亿 GLM-5.4 tokens</h3><span class="tag warn">未验证</span></div>
+        <p class="get">1 亿 GLM-5.4 tokens 免费领，先到先得，领完即止</p>
+        <p class="how"><b>领法：</b>在 ZCode 客户端内领取；活动时间 2026-12-04 23:00 至 2026-12-07 09:00（北京时间）。</p>
+        <div class="tags"><span class="tag deadline">⏰ 2026-12-07 09:00 CST 截止</span></div>
+        <p class="catch"><b>坑：</b>剩余 token 到期作废。单一聚合来源，未验证。</p>
+        <p class="src">来源：<a href="https://www.aipromonow.com/en/deals?tag=%E9%99%90%E6%97%B6" target="_blank" rel="noopener">aipromonow.com</a></p>
+      </article>
+
+      <article class="card" id="manus-mx" data-cat="ai urgent" data-name="Manus 墨西哥 10万 Credits">
+        <div class="card-top"><h3><a href="https://manus.im/events/mexico-app-of-the-day-202612" target="_blank" rel="noopener">Manus — 墨西哥 App of the Day 10 万 Credits</a></h3></div>
+        <p class="get">10 万 Credits（价值 $500），墨西哥地区新老用户可领</p>
+        <p class="how"><b>领法：</b>在活动页领取；活动 2026-12-04 15:00 UTC 至 2026-12-07 15:00 UTC。</p>
+        <div class="tags"><span class="tag kyc">仅限墨西哥地区</span><span class="tag deadline">⏰ 2026-12-07 23:00 CST 截止</span></div>
+        <p class="catch"><b>坑：</b>其他地区打开活动页会显示不可用。</p>
+        <p class="src">来源：<a href="https://manus.im/events/mexico-app-of-the-day-202612" target="_blank" rel="noopener">manus.im 活动页</a></p>
+      </article>
+
+      <article class="card" id="photoroom" data-cat="ai urgent" data-name="PhotoRoom Max 免费 1 个月 PHOTOBFCM">
+        <div class="card-top"><h3>PhotoRoom — Max 免费 1 个月</h3><span class="tag warn">未验证</span></div>
+        <div class="code-row"><code class="code">PHOTOBFCM</code><button class="copy" data-copy="PHOTOBFCM">复制</button><span style="font-size:13px">黑五/网一活动码</span></div>
+        <p class="get">所有 MAX 订阅免费 1 个月（黑五/网一活动）</p>
+        <p class="how"><b>领法：</b>在 PhotoRoom 结账时输入兑换码 PHOTOBFCM。</p>
+        <div class="tags"><span class="tag cardreq">结账时可能需要绑卡（以结账页为准）</span><span class="tag deadline">⏰ 2026-12-07 截止（具体时刻未公布，以官网结账页为准）</span></div>
+        <p class="catch"><b>坑：</b>MAX 正常价约 $34.99/月（按月付）或 $20.99/月（按年付），免费月结束后自动按原价续费，记得及时取消。<b>未验证：</b>未在 photoroom.com 官网亲自核实，依据为多家优惠站 —— dontpayfull 有用户 11 月 18 日实测结账成功、12 月 6 日仍显示有效，dealcatcher 与 lovecoupons 均写 12 月 7 日到期，aicredits.tech 12 月 6 日更新的文章也写 PhotoRoom 免费月 12 月 7 日结束。</p>
+        <p class="src">来源：<a href="https://www.dontpayfull.com/at/photoroom.com" target="_blank" rel="noopener">dontpayfull.com</a> · <a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="MLH SpaceXAI X Premium Grok 免费">
+        <div class="card-top"><h3>MLH × SpaceXAI — 1 个月 X Premium + Grok 免费</h3></div>
+        <p class="get">1 个月 X Premium + Grok 免费（价值 $30）</p>
+        <p class="how"><b>领法：</b>MLH 账号与 GitHub 均需 30 天以上并完成手机验证 → 在 ghw.mlh.com 注册本周 Global Hack Week（Open Source Week，12/4–12/10）并 check in → 参加 SpaceXAI 挑战 → 约 20 小时后 MLH 发邮件「Get free partner offers at Global Hack Week」，内含个人领取链接 → 在 grok.com/plans/referral 兑换，$0 开通。</p>
+        <div class="tags"><span class="tag kyc">需手机验证 · 账号满 30 天</span><span class="tag deadline soon">截止约 2026-12-11</span></div>
+        <p class="catch"><b>坑：</b>免费月后 $30/月自动续费，25–30 天内记得取消；不要用 VPN，不要从陌生人手里买码。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（MLH × SpaceXAI 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Claude Duet 老用户 每周500美元">
+        <div class="card-top"><h3>Claude Duet — 老用户每周 $500 免费额度</h3></div>
+        <p class="get">符合条件的老用户每周可领 $500 免费额度，最多拿 $3,000，至 2026-12-31</p>
+        <p class="how"><b>领法：</b>11 月 23 日前已开付费套餐且启用 Duet 的美区号，每周领取；不跨周累计，扣费优先消耗赠金。</p>
+        <div class="tags"><span class="tag kyc">仅限符合条件的老用户 · 定向福利</span><span class="tag deadline soon">到 2026-12-31</span></div>
+        <p class="catch"><b>坑：</b>新用户和不符合条件的账号领不到，是定向福利。</p>
+        <p class="src">来源：<a href="https://support.claude.com/zh-CN/articles/18518702-claude-duet-促销额度" target="_blank" rel="noopener">support.claude.com</a>（经 VPS 聚合第 312 期转述）</p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Infinall 年末优惠 全模型免费">
+        <div class="card-top"><h3><a href="https://infinall.ai/" target="_blank" rel="noopener">Infinall — 年末优惠，全模型免费不限量</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">全模型免费不限量，含 Fable 5.2 与 MiniMax H3</p>
+        <p class="how"><b>领法：</b>在 infinall.ai 注册使用。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">截止时间未注明</span></div>
+        <p class="catch"><b>坑：</b>单一聚合转述来源，未验证。</p>
+        <p class="src">来源：<a href="https://infinall.ai/" target="_blank" rel="noopener">infinall.ai</a>（经 VPS 聚合第 312 期转述）</p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="packet.ai Token Factory 免费">
+        <div class="card-top"><h3><a href="https://packet.ai/token-factory-free" target="_blank" rel="noopener">packet.ai Token Factory — 免费调用</a></h3></div>
+        <p class="get">DeepSeek V4.1 Flash 与 MiniMax M3.1 Flash 免费调用至 2026-12-16</p>
+        <p class="how"><b>领法：</b>在 packet.ai Token Factory 活动页开通。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline soon">到 2026-12-16</span></div>
+        <p class="src">来源：<a href="https://packet.ai/token-factory-free" target="_blank" rel="noopener">packet.ai/token-factory-free</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Google Labs Pillowfort AI 游戏制作">
+        <div class="card-top"><h3><a href="https://betanews.com/article/google-labs-pillowfort-ai-game-creation/" target="_blank" rel="noopener">Google Labs Pillowfort — 免费 AI 游戏制作工具</a></h3><span class="tag warn">中国未开放，只能排队</span></div>
+        <p class="get">Google Labs 2026 年 12 月 3 日上线：用 Gemini 4 把文字描述、手绘草图或他人的游戏改成可玩的 2D/3D 游戏；可暂停游戏圈画修改、分享链接、导出 ZIP</p>
+        <p class="how"><b>领法：</b>官网排队候补（中国不在首批名单内）。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag kyc">需 18 岁以上 · 个人 Google 账号</span><span class="tag deadline ok">预览期免费</span></div>
+        <p class="catch"><b>坑：</b>仅美国、印度、日本、墨西哥、尼日利亚、巴基斯坦、菲律宾 7 国开放，中国不在首批名单，只能官网排队候补；预览期每周/每会话有生成上限。</p>
+        <p class="src">来源：<a href="https://betanews.com/article/google-labs-pillowfort-ai-game-creation/" target="_blank" rel="noopener">betanews.com</a> · <a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 308 期</a></p>
+      </article>
+
+      <article class="card top" id="wuwen" data-cat="ai urgent" data-name="无问 AI WUWEN 兑换码">
+        <div class="card-top"><h3>无问 AI — 12 月兑换码</h3><span class="tag star">⭐ 官方月度码</span></div>
+        <div class="code-row"><code class="code">WUWEN_DEC_TOKEN_TICKET</code><button class="copy" data-copy="WUWEN_DEC_TOKEN_TICKET">复制</button></div>
+        <p class="get">4500 万 token 限量包；注册后另有 3500 万/天自动到账</p>
+        <p class="how"><b>领法：</b>在 wwlib.cn 注册/登录 → 积分 &amp; Tokens → 兑换。</p>
+        <div class="tags"><span class="tag deadline soon">⏰ 限量包 12/9 11:51 清零</span></div>
+        <p class="catch"><b>说明：</b>官方月度码，仅限平台内使用，不是通用 CDKey；每日包会刷新。</p>
+        <p class="src">来源：<a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang</a> · <a href="https://www.cnesa.cn/13001.html" target="_blank" rel="noopener">cnesa.cn</a> · <a href="https://www.wwlib.cn" target="_blank" rel="noopener">wwlib.cn</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Muse 邀请码 10亿 token">
+        <div class="card-top"><h3>Muse（Meta）— 邀请码送 token</h3><span class="tag warn">⚠️ 未核实</span></div>
+        <div class="code-row"><code class="code">DJGZLT</code><button class="copy" data-copy="DJGZLT">复制</button><code class="code">3CTB2O</code><button class="copy" data-copy="3CTB2O">复制</button><code class="code">6MCIAY</code><button class="copy" data-copy="6MCIAY">复制</button><code class="code">0P7K0B</code><button class="copy" data-copy="0P7K0B">复制</button></div>
+        <p class="get">邀请人和新用户各得 Muse token —— 有的帖子说 <b>10 亿（1B）</b>，有的界面显示 <b>100 亿（10B）</b>，说法冲突；有帖称 token 不过期</p>
+        <p class="how"><b>领法：</b>打开 muse.ai/join 加入，然后 <b>48 小时内</b>在 Settings → Redeem invite code 填码，超时入口消失。</p>
+        <div class="tags"><span class="tag deadline soon">每号 48 小时窗口</span><span class="tag kyc">个人推荐码 · 每码有次数上限（如 30 次）</span></div>
+        <p class="catch"><b>⚠️ 注意：</b>这些是网友分享的个人邀请码，未经官方核实，Meta 也没发帮助文档；某个码提示已满就换下一个试。上面最后一个是站内留的码。</p>
+        <p class="src">来源：<a href="https://www.youtube.com/watch?v=juRUbFPeJ0s" target="_blank" rel="noopener">YouTube</a> · <a href="https://codeload.com/for/muse" target="_blank" rel="noopener">codeload.com</a> · <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="IBM Cloud 兑换码">
+        <div class="card-top"><h3>IBM Cloud — 官方兑换码组</h3><span class="tag deadline soon">全部 12/31 过期</span></div>
+        <div class="code-row"><code class="code">POWERVS2500</code><button class="copy" data-copy="POWERVS2500">复制</button><span style="font-size:13px">$2,500 PowerVS 额度 / 90 天</span></div>
+        <div class="code-row"><code class="code">VPC1000</code><button class="copy" data-copy="VPC1000">复制</button><span style="font-size:13px">$1,000 Bare Metal VPC / 120 天</span></div>
+        <div class="code-row"><code class="code">TRYCOS</code><button class="copy" data-copy="TRYCOS">复制</button><span style="font-size:13px">最高 $500 对象存储 / 3 个月</span></div>
+        <div class="code-row"><code class="code">BUYBRS</code><button class="copy" data-copy="BUYBRS">复制</button><span style="font-size:13px">$5,000 备份服务 / 90 天</span></div>
+        <p class="desc">另有 $200 新手额度 / 30 天。</p>
+        <p class="how"><b>领法：</b>IBM Cloud 后台 Billing → Promotions and Credits，或开通服务时填。</p>
+        <div class="tags"><span class="tag cardreq">PAYGO 需绑卡验证</span><span class="tag deadline soon">⏰ 全部 12/31/2026 过期</span></div>
+        <p class="catch"><b>坑：</b>额度只能用于对应服务，不是通用余额。</p>
+        <p class="src">来源：<a href="https://www.ibm.com/cloud/free" target="_blank" rel="noopener">ibm.com/cloud/free</a> · <a href="https://perq.sh/vendors/ibm-cloud" target="_blank" rel="noopener">perq.sh</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="ChatGPT Business 插件额度">
+        <div class="card-top"><h3>ChatGPT Business — 插件额度</h3></div>
+        <p class="get">$50/人，工作区最高 $250（Oracle QuickStart）/ $150（PayPal 美国）；多个插件叠加总计最高 <b>$500</b>；11 月 HubSpot/Klaviyo 的也在</p>
+        <p class="how"><b>领法：</b>在 Business 工作区接受横幅 → 装插件 → 7 天内在 ChatGPT Work/Codex 里完成 1 个真实工作流。</p>
+        <div class="tags"><span class="tag kyc">仅 Business 席位（Plus 不行）</span><span class="tag deadline ok">未公布总截止 · 额度发放后 30 天过期</span></div>
+        <p class="catch"><b>坑：</b>插件之前没装过才行；不是 API 额度也不是现金。早先 Stripe/QuickBooks/HubSpot/Gusto/Dropbox/Canva 那批已结束。另有 Oracle AI SMB Bundle：获批的美国小企业可得 $12,000/年 OCI 额度（单独申请）。</p>
+        <p class="src">来源：<a href="https://help.openai.com/en/articles/20001514-chatgpt-business-plugin-credit-promotions" target="_blank" rel="noopener">help.openai.com</a> · <a href="https://blogs.oracle.com/ai-and-datascience/oracle-openai" target="_blank" rel="noopener">blogs.oracle.com</a></p>
+      </article>
+
+      <article class="card top" data-cat="ai nocard" data-name="NVIDIA NIM 免费 API DeepSeek GLM">
+        <div class="card-top"><h3><a href="https://build.nvidia.com" target="_blank" rel="noopener">NVIDIA NIM — 免费 API</a></h3><span class="tag star">⭐ 首选</span></div>
+        <p class="get">DeepSeek V4.1 Flash（<code class="code">deepseek-ai/deepseek-v4.1-flash</code>，1M 上下文）、GLM-5.3-Flash、Nemotron 等免费调用，约 40 RPM / 每天 1 万次</p>
+        <p class="how"><b>领法：</b>在 build.nvidia.com 加入 NVIDIA Developer Program，生成 key；接口兼容 OpenAI 格式：<code class="code">https://integrate.api.nvidia.com/v1</code></p>
+        <div class="tags"><span class="tag nocard">无卡</span><span class="tag kyc">需手机验证</span></div>
+        <p class="catch"><b>坑：</b>仅限原型开发，无 SLA，模型可能下架。</p>
+        <p class="src">来源：<a href="https://klymentiev.com/blog/nvidia-nim-free-credits" target="_blank" rel="noopener">klymentiev.com</a> · <a href="https://github.com/mvalentsev/awesome-free-ai-coding/blob/e3e34e7b014514fc534a890a22ae5cad9a9e8e94/providers/nvidia-nim.md" target="_blank" rel="noopener">GitHub 清单</a></p>
+      </article>
+
+      <article class="card" id="kimi-science" data-cat="ai urgent" data-name="Kimi for Science 申请">
+        <div class="card-top"><h3>Kimi for Science — 最高 $20,000 额度</h3><span class="tag deadline soon">⏰ 12/8 截止申请</span></div>
+        <p class="get">最高 $20,000 Kimi API 额度（约 70 亿 token）</p>
+        <p class="how"><b>领法：</b>在 kimi.ai 的 Kimi for Science 页面提交申请，审核制。</p>
+        <p class="catch"><b>说明：</b>不是注册即得，要过审。</p>
+        <p class="src">来源：<a href="https://kimi.ai/news/kimi-for-science-program" target="_blank" rel="noopener">kimi.ai</a>（经 <a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang</a>）</p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Runable 每日1500额度">
+        <div class="card-top"><h3><a href="https://aicredits.tech/deals/runable-free-credits-1500-daily" target="_blank" rel="noopener">Runable — 每天 1500 免费额度</a></h3></div>
+        <p class="get">每天 1500 免费额度，每月上限 15000；可做网站/应用/幻灯片/图片/文档/研究</p>
+        <p class="how"><b>领法：</b>注册即用免费档，免订阅。</p>
+        <div class="tags"><span class="tag nocard">免绑卡 · 免订阅</span><span class="tag deadline ok">长期免费档 · 无截止时间</span></div>
+        <p class="catch"><b>坑：</b>额度当天清零不结转；视频生成需付费。</p>
+        <p class="src">来源：<a href="https://aicredits.tech/deals/runable-free-credits-1500-daily" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Manus 免费档 Campus">
+        <div class="card-top"><h3><a href="https://aicredits.tech/deals/manus-campus-free-credits" target="_blank" rel="noopener">Manus — 免费档 + 学生计划</a></h3></div>
+        <p class="get">1000 启动额度 + 每天 300 免费额度；学生 Campus Program 同额度，推荐新学生 +1000</p>
+        <p class="how"><b>领法：</b>注册即得；学生计划需 .edu 邮箱验证且学校在名单内。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">无截止时间</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/deals/manus-campus-free-credits" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="You.com 100美元 API 额度">
+        <div class="card-top"><h3><a href="https://aicredits.tech/deals/youcom-free-api-credits-100" target="_blank" rel="noopener">You.com — $100 API 额度</a></h3></div>
+        <p class="get">新账号 $100 免费 API 额度；搜索 $5/千次、内容 $1/千页、研究 $12/千次起；另每天 100 次免费搜索</p>
+        <p class="how"><b>领法：</b>注册新账号即得。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">无公布有效期</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/deals/youcom-free-api-credits-100" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Gamma 400额度">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Gamma — 注册送 400 额度</a></h3></div>
+        <p class="get">注册送 400 额度（约 10 份 AI 演示文稿）；推荐 +200/人，上限持有 2000</p>
+        <p class="how"><b>领法：</b>注册 Gamma 即得。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">一次性 · 不补充</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Kiro 学生版 1000额度">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Kiro — 学生版每月 1000 额度</a></h3></div>
+        <p class="get">每月 1000 额度，持续 1 年</p>
+        <p class="how"><b>领法：</b>用 SheerID 验证学生身份（174 所学校）。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag kyc">SheerID 学生验证</span><span class="tag deadline ok">持续 1 年</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Exa 搜索 API 20美元额度码">
+        <div class="card-top"><h3>Exa — 搜索 API $20 额度码（两个可叠加）</h3><span class="tag warn">未验证</span></div>
+        <div class="code-row"><code class="code">EXA20FREEBUFF</code><button class="copy" data-copy="EXA20FREEBUFF">复制</button><span style="font-size:13px">+$20 额度</span></div>
+        <div class="code-row"><code class="code">EXA20FIRESHIP</code><button class="copy" data-copy="EXA20FIRESHIP">复制</button><span style="font-size:13px">+$20 额度</span></div>
+        <p class="get">两个社区码各加 $20 额度、可叠加；另有免费档每月 $10 + 一次性 $10 新手赠送</p>
+        <p class="how"><b>领法：</b>注册 Exa 后在账户里兑换两个码。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline soon">社区码 · 随时可能失效</span></div>
+        <p class="catch"><b>坑：</b>非官方码，11 月 3 日实测可用，随时可能失效，未验证。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Exa 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Kiro 免费版 50额度">
+        <div class="card-top"><h3>Kiro — 免费版每月 50 额度</h3></div>
+        <p class="get">AWS 的 Kiro AI IDE 永久免费档，每月 50 额度，含 Claude Sonnet 4.5 与开源模型</p>
+        <p class="how"><b>领法：</b>注册 Kiro 用免费档即可，不用学生验证。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">永久免费档 · 无固定截止</span></div>
+        <p class="catch"><b>注意：</b>这是面向所有人的免费档，和上面的「Kiro 学生版每月 1000 额度」是两回事，别混淆。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Kiro 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="JetBrains Junie Lite 免费">
+        <div class="card-top"><h3>JetBrains Junie Lite — 免费</h3></div>
+        <p class="get">JetBrains 的 AI 编程助手 Junie Lite，在 JetBrains Air 与 Junie CLI 内基本无限使用</p>
+        <p class="how"><b>领法：</b>用 JetBrains 账号登录即免费。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">无固定截止</span></div>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Junie 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Heroku 学生版 13美元每月">
+        <div class="card-top"><h3>Heroku — 学生版 $13/月额度</h3></div>
+        <p class="get">$13/月 Heroku 额度、持续 24 个月（总计 $312），可覆盖 Eco dyno + 迷你 Postgres 与键值存储</p>
+        <p class="how"><b>领法：</b>GitHub Student Developer Pack 验证用户领取。</p>
+        <div class="tags"><span class="tag kyc">学生专属（GitHub 学生包验证）</span><span class="tag deadline ok">额度持续 24 个月</span></div>
+        <p class="catch"><b>坑：</b>学生专属；额度 24 个月后过期。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Heroku 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="OpenAI Codex 学生版 100美元">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">OpenAI Codex — 学生版 $100 额度</a></h3></div>
+        <p class="get">$100 额度（2500 credits），学生专属</p>
+        <p class="how"><b>领法：</b>以学生身份领取。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag kyc">学生专属</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Inception Mercury 1亿 token">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Inception Mercury — 1 亿免费 token</a></h3></div>
+        <p class="get">新 API key 送 1 亿免费 token（Mercury 模型）</p>
+        <p class="how"><b>领法：</b>注册并新建 API key 即得。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span></div>
+        <p class="catch"><b>坑：</b>核实于 2026-11-03，时间较旧，领前请确认仍有效。</p>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="AgentRouter 50美元">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">AgentRouter — 注册送 $50</a></h3></div>
+        <p class="get">注册送 $50 API 额度</p>
+        <p class="how"><b>领法：</b>注册即得。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">无公布截止</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Fish Audio 10000额度">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Fish Audio — 注册送 10000 额度</a></h3></div>
+        <p class="get">注册送 10000 额度（AI 配音）</p>
+        <p class="how"><b>领法：</b>注册即得。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Meshy 免费档 100额度">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Meshy — 免费档每月 100 额度</a></h3></div>
+        <p class="get">免费档每月 100 额度 + 每日登录奖励（30 天周期内最高 260 永久额度）</p>
+        <p class="how"><b>领法：</b>注册用免费档，每日登录领奖励。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">长期免费档</span></div>
+        <p class="catch"><b>坑：</b>免费模型需 CC BY 4.0 署名。</p>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Hoplite 免费档">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Hoplite — 免费档</a></h3></div>
+        <p class="get">免费档 5 个并发会话、5 个项目</p>
+        <p class="how"><b>领法：</b>注册即用免费档。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">有每日上限</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="River 25美元额度">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">River — 注册送 $25 额度</a></h3></div>
+        <p class="get">注册送 $25 额度（DeepSeek/GLM/Qwen/Kimi 推理）</p>
+        <p class="how"><b>领法：</b>注册即得。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Tinyfish 学生版 35美元">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Tinyfish — 学生版 $35 额度</a></h3></div>
+        <p class="get">$35 学生额度</p>
+        <p class="how"><b>领法：</b>以学生身份领取。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag kyc">学生专属</span></div>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Google AI Pro Coursera 3个月">
+        <div class="card-top"><h3>Google AI Pro — Coursera 渠道 3 个月免费</h3><span class="tag warn">未验证</span></div>
+        <p class="get">3 个月免费 Google AI Pro（含 Gemini 高级模型、NotebookLM、2TB 存储）</p>
+        <p class="how"><b>领法：</b>通过 Coursera 的 Google AI 职业证书课程领取。</p>
+        <div class="tags"><span class="tag cardreq">需绑卡</span><span class="tag deadline soon">到 2026-12-31</span></div>
+        <p class="catch"><b>领取条件（2026-12-04 补充）：</b>需绑卡；需 Coursera 付费订阅（7 天免费试用后约 $49/月），仅免费旁听或助学金用户领不到；已有 AI Pro 订阅或 12 个月内用过试用的可能被拒；3 个月后 $19.99/月自动续费，记得在 one.google.com 取消。通过聚合页看到，未在官方页核实。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/deal/swarms-cloud-15-free-credits-with-code-swarmsflash-mwx6gecf" target="_blank" rel="noopener">primekhatab.in 聚合页</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Mistral Vibe Pro MISTRALVIBE">
+        <div class="card-top"><h3>Mistral Vibe Pro — 免费 1 个月</h3><span class="tag warn">未验证</span></div>
+        <div class="code-row"><code class="code">MISTRALVIBE</code><button class="copy" data-copy="MISTRALVIBE">复制</button><span style="font-size:13px">官方码，1 个月 Vibe Pro 免费</span></div>
+        <p class="how"><b>领法：</b>在 Mistral 兑换处填码。</p>
+        <div class="tags"><span class="tag deadline soon">截止时间未注明</span></div>
+        <p class="catch"><b>坑：</b>截止时间未注明，未验证。<b>补充（2026-12-04）：</b>仅限欧洲地区用户（德国等），欧洲以外需 VPN 才能打开和兑换。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/deal/swarms-cloud-15-free-credits-with-code-swarmsflash-mwx6gecf" target="_blank" rel="noopener">primekhatab.in 聚合页</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Dolphin API API01 1美元">
+        <div class="card-top"><h3>Dolphin API — $1 额度</h3></div>
+        <div class="code-row"><code class="code">API01</code><button class="copy" data-copy="API01">复制</button><span style="font-size:13px">$1 额度</span></div>
+        <p class="get">OpenAI 兼容 API，现提供 DeepSeek V4.1 Flash</p>
+        <p class="how"><b>领法：</b>连接钱包 + Telegram 机器人验证后兑换。</p>
+        <div class="tags"><span class="tag kyc">需连钱包 + TG 验证</span></div>
+        <p class="catch"><b>坑：</b>金额仅 $1、流程繁琐。</p>
+        <p class="src">来源：<a href="https://freetokens.custats.info/offers/dolphin-api-30-credit.html" target="_blank" rel="noopener">freetokens.custats.info</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Tripo AI 邀请码 MKVV1W">
+        <div class="card-top"><h3>Tripo AI — 邀请码送 300 额度</h3></div>
+        <div class="code-row"><code class="code">MKVV1W</code><button class="copy" data-copy="MKVV1W">复制</button><span style="font-size:13px">新用户 300 额度（约 20 个 3D 模型）</span></div>
+        <p class="get">新用户注册送 300 额度（约 20 个 3D 模型）；免费档每月 200 额度；30 天内首次付费，首月 Pro 最低 $2</p>
+        <p class="how"><b>领法：</b>打开邀请链接注册，或注册时填邀请码 MKVV1W。</p>
+        <div class="tags"><span class="tag deadline ok">无固定截止</span></div>
+        <p class="catch"><b>坑：</b>仅新用户；免费档生成的模型公开且仅限非商用；这是推荐码，推荐人也会得 300 额度。</p>
+        <p class="src">来源：<a href="https://salecode.cc/tripo/" target="_blank" rel="noopener">salecode.cc/tripo</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Novita AI 100美元沙盒额度">
+        <div class="card-top"><h3>Novita AI — $100 沙盒额度</h3></div>
+        <p class="get">$100 沙盒额度（CPU/内存/存储），有效期 90 天</p>
+        <p class="how"><b>领法：</b>注册 Novita AI 账号并完成开户问卷。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">额度自领取起 90 天有效</span></div>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Novita 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="Eivi 500 免费额度 EIVI500">
+        <div class="card-top"><h3>Eivi — 500 免费额度</h3></div>
+        <div class="code-row"><code class="code">EIVI500</code><button class="copy" data-copy="EIVI500">复制</button><span style="font-size:13px">500 免费额度</span></div>
+        <p class="get">AI 视频工作室，500 免费额度，全球可用</p>
+        <p class="how"><b>领法：</b>注册后在 Credits 区输入兑换码 EIVI500。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">无固定截止</span></div>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Eivi 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Paradev 20美元套餐 BFCM2026">
+        <div class="card-top"><h3>Paradev — $20 套餐免费</h3></div>
+        <div class="code-row"><code class="code">BFCM2026</code><button class="copy" data-copy="BFCM2026">复制</button><span style="font-size:13px">$20 套餐结账 $0</span></div>
+        <p class="get">开源多 Agent 编程工作区（Claude Code、Codex、OpenCode 并行跑，各任务独立 Git worktree），$20 付费套餐结账免费，聚合页实测结账 $0 通过</p>
+        <p class="how"><b>领法：</b>app.paradev.com 注册，在设置账单页选 $20 套餐、结账输入 BFCM2026。</p>
+        <div class="tags"><span class="tag deadline ok">无固定截止</span></div>
+        <p class="catch"><b>坑：</b>注意看续费条款，不想续费及时取消。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Paradev 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="Caffeine AI BLACKFRIDAY">
+        <div class="card-top"><h3>Caffeine AI — 1 个月付费功能免费</h3><span class="tag warn">未验证</span></div>
+        <div class="code-row"><code class="code">BLACKFRIDAY</code><button class="copy" data-copy="BLACKFRIDAY">复制</button><span style="font-size:13px">1 个月付费功能免费</span></div>
+        <div class="code-row"><code class="code">HALLOWEEN26</code><button class="copy" data-copy="HALLOWEEN26">复制</button><span style="font-size:13px">备用码</span></div>
+        <p class="get">1 个月付费功能免费，全球可用</p>
+        <p class="how"><b>领法：</b>注册后输入兑换码 BLACKFRIDAY。</p>
+        <div class="tags"><span class="tag deadline ok">无固定截止</span></div>
+        <p class="catch"><b>坑：</b>有用户反映 BLACKFRIDAY 无效，备用码 HALLOWEEN26 多数人可用；未验证。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（Caffeine 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="DevSwarm Pro 免费 1个月">
+        <div class="card-top"><h3>DevSwarm — Pro 免费 1 个月（SLAY HACKS 参赛码）</h3></div>
+        <p class="get">AI 编程工具，多 Agent 并行跑仓库任务（桌面 App + CLI，需自带模型 API Key）；SLAY HACKS 2026 参赛者领 1 个月 Pro 免费，前 2 名队伍再得 1 年免费</p>
+        <p class="how"><b>领法：</b>先在 Devpost 注册参加 SLAY HACKS 2026，下载 DevSwarm 并添加仓库，在 app.devswarm.ai/account 输码。</p>
+        <div class="tags"><span class="tag nocard">领码免绑卡</span><span class="tag deadline soon">码截止 2026-12-31 · 比赛投稿截止 2026-12-07</span></div>
+        <p class="catch"><b>坑：</b>须参赛才有资格。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（DevSwarm 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai" data-name="v0 学生版 20美元额度">
+        <div class="card-top"><h3>v0 — 学生版每月 $20 额度</h3></div>
+        <p class="get">认证学生每月 $20 v0 额度、持续 1 年</p>
+        <p class="how"><b>领法：</b>以学生身份认证领取，需学校邮箱验证。</p>
+        <div class="tags"><span class="tag kyc">需学校邮箱验证 · 学生专属</span><span class="tag deadline ok">无固定截止</span></div>
+        <p class="catch"><b>坑：</b>名单以美国学校为主（Stanford、Harvard、MIT、UC Berkeley 等），其他地区用户可能需 VPN。</p>
+        <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（v0 条目）</a></p>
+      </article>
+
+      <article class="card" data-cat="ai nocard" data-name="GitHub Copilot 学生版 免费">
+        <div class="card-top"><h3>GitHub Copilot — 学生版免费</h3></div>
+        <p class="get">代码补全不限量 + 每月 200 AI credits（聊天与 agent 用量）</p>
+        <p class="how"><b>领法：</b>通过 GitHub Education 验证学生身份后领取。</p>
+        <div class="tags"><span class="tag nocard">无绑卡</span><span class="tag kyc">仅学生（GitHub Education 验证）</span><span class="tag deadline ok">无固定截止 · 学生身份每月复核一次</span></div>
+        <p class="catch"><b>坑：</b>学生身份每月复核一次，资格失效即停；200 credits 仅覆盖聊天与 agent 用量，补全不限量。</p>
+        <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
+      </article>
+
+    </div>
+
+    <h3 style="margin:22px 0 10px;font-size:16px">免码注册送 / 免费层（Perq 12/1 核实为主）</h3>
+    <div class="rows">
+      <div class="row" data-cat="ai nocard" data-name="Deepgram 200"><span class="rn">Deepgram</span><span class="rg"><b>$200</b> 语音 API 额度，一次性</span><span class="rc">无卡。<a href="https://undercut.deals/?sort=value&access=signup" target="_blank" rel="noopener">undercut.deals →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="AssemblyAI 50"><span class="rn">AssemblyAI</span><span class="rg"><b>$50</b> 免费（约 185 小时预录 / 333 小时流式转写）</span><span class="rc">无卡。<a href="https://perq.sh/compare/speech-ai-credits-deepgram-vs-assemblyai-vs-elevenlabs" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="Speechmatics 100"><span class="rn">Speechmatics</span><span class="rg"><b>$100</b> 语音额度，12 个月有效（老活动，仍在）</span><span class="rc">无卡。<a href="https://aiymao.com/guides/speechmatics-free-credit-guide/" target="_blank" rel="noopener">aiymao.com →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="Tavily 1000"><span class="rn">Tavily</span><span class="rg"><b>1,000 API 额度/月</b>（搜索 API）</span><span class="rc">无卡，12/1 核实仍在。<a href="https://perq.sh/packs/agent-infra-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="Exa 10"><span class="rn">Exa</span><span class="rg">$10/月 + $10 新手赠送</span><span class="rc">无卡。<a href="https://freetierfinder.com/guides/free-ai-apis-no-credit-card" target="_blank" rel="noopener">freetierfinder.com →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="AI21 Labs 10"><span class="rn">AI21 Labs</span><span class="rg">$10 额度，7 天</span><span class="rc">无卡。<a href="https://perq.sh/packs/compute-crunch-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai" data-name="Anyscale 100"><span class="rn">Anyscale</span><span class="rg">新号 <b>$100</b> 起步额度</span><span class="rc"><a href="https://perq.sh/packs/compute-crunch-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai" data-name="AMD AI Developer Program"><span class="rn">AMD AI 开发者计划</span><span class="rg">三选一：$100 Instinct Cloud（约 50 小时）/ $50 Fireworks AI / 10 Token Lab 点（30 天）</span><span class="rc"><a href="https://perq.sh/packs/compute-crunch-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai" data-name="Akamai Linode 100"><span class="rn">Akamai Cloud（Linode）</span><span class="rg">新号 <b>$100</b> 额度</span><span class="rc"><a href="https://undercut.deals/?sort=value&access=signup" target="_blank" rel="noopener">undercut.deals →</a></span></div>
+      <div class="row" data-cat="ai" data-name="Modal 30每月"><span class="rn">Modal</span><span class="rg">$30/月 Starter 算力</span><span class="rc">⚠️ 据 Prized 需绑付款方式。<a href="https://perq.sh/packs/compute-crunch-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai" data-name="Cerebras 5"><span class="rn">Cerebras</span><span class="rg">$5，30 天过期</span><span class="rc">⚠️ 需先加付款方式。<a href="https://perq.sh/packs/compute-crunch-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai" data-name="Fireworks SiliconFlow 1"><span class="rn">Fireworks AI / SiliconFlow</span><span class="rg">各 $1 新手额度</span><span class="rc"><a href="https://perq.sh/packs/compute-crunch-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="deAPI 5"><span class="rn">deAPI</span><span class="rg">$5 图像生成额度，30 天，每天最多 100 张</span><span class="rc">无卡。<a href="https://deapi.ai/lp/en/free-image-generation-api" target="_blank" rel="noopener">deapi.ai →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="KreatorFlow 110"><span class="rn">KreatorFlow</span><span class="rg">注册送 110 额度（10 + 绑 Discord 并完成首次创作后 100）</span><span class="rc">无卡。<a href="https://techpilot.ai/tools/kreatorflow/" target="_blank" rel="noopener">techpilot.ai →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="AgentMail 免费层"><span class="rn">AgentMail</span><span class="rg">免费层：3 个收件箱、1 个自定义域名、3,000 封/月、3GB</span><span class="rc">无卡。<a href="https://perq.sh/packs/agent-infra-pack" target="_blank" rel="noopener">perq.sh →</a></span></div>
+      <div class="row" data-cat="ai nocard" data-name="ScaleDown 免费模型"><span class="rn">ScaleDown</span><span class="rg">5 个任务模型（Compress/Summarize/Extract/Classify/Toolcall）12 月全月免费，经 OpenRouter 的 <b>:free</b> 变体调用</span><span class="rc">无卡，12/1–12/31。<a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang →</a></span></div>
+      <div class="row" data-cat="ai" data-name="Zapier MCP 免费"><span class="rn">Zapier MCP</span><span class="rg">成功的工具调用免费到 <b>2027/1/5 中午 ET</b>；免费版 250 次/天</span><span class="rc"><a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang →</a>（zapier.com/mcp）</span></div>
+    </div>
+
+    <h3 style="margin:22px 0 10px;font-size:16px">国内 AI 赠送（多数要实名）</h3>
+    <div class="rows">
+      <div class="row" data-cat="ai" data-name="智谱 GLM Coding 试用卡"><span class="rn">智谱 GLM Coding Plan 试用卡</span><span class="rg">2,000 点，7 天，仅限从未订阅过的账号，每天放 10,000 张；可用于 Claude Code / Codex / Cursor / TRAE 等</span><span class="rc"><a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang →</a>（bigmodel.cn/activity/trial-card）</span></div>
+      <div class="row" data-cat="ai" data-name="DeepSeek Harness 6元"><span class="rn">DeepSeek Harness</span><span class="rg">登录/下载桌面端送 ¥6，7 天有效</span><span class="rc">platform.deepseek.com</span></div>
+      <div class="row" data-cat="ai" data-name="腾讯混元 Hy4 Flash"><span class="rn">腾讯混元 Hy4 Flash</span><span class="rg">WorkBuddy / 元宝 App 内免费到 12/31（11/30 延期）；API 是 5 折，不免费</span><span class="rc"><a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang →</a></span></div>
+      <div class="row" data-cat="ai" data-name="国家超算 SCNet token"><span class="rn">国家超算 SCNet</span><span class="rg">新用户 1 亿 token（默认 GLM-5.3-Flash，30 天，客户端「新人专享」）；MaaS 新用户另有 1,000 万 token（API key，30 天），均到 12/31</span><span class="rc">www.scnet.cn ⚠️ 客户端权益不能导出成 API 用</span></div>
+      <div class="row" data-cat="ai" data-name="七牛 Conatus 每日1亿"><span class="rn">七牛 Conatus</span><span class="rg">每天 1 亿 token（实名）；充值满 ¥100 升到 10 亿/天</span><span class="rc">到 12/31 23:59。qiniu.com/ai/free-models/conatus-2026</span></div>
+      <div class="row" data-cat="ai" data-name="讯飞 Spark X2.6 10亿"><span class="rn">讯飞 Spark-X2.6</span><span class="rg"><b>10 亿 token</b>，激活起 31 天，实名</span><span class="rc">⏰ 12/20 前领取。maas.xfyun.cn ⚠️ <b>不要勾</b>「耗尽后继续按量付费」</span></div>
+      <div class="row" data-cat="ai" data-name="Qoder 研究计划"><span class="rn">Qoder 研究计划</span><span class="rg">20,000 点（约 $200），申请期 11/27–12/20，限硕士/博士/博士后/教职，需学校邮箱，仅国际版</span><span class="rc"><a href="https://www.aihr.wang/18231.html" target="_blank" rel="noopener">aihr.wang →</a></span></div>
+      <div class="row" data-cat="ai" data-name="华为 CodeArts 积分"><span class="rn">华为 CodeArts</span><span class="rg">新用户 300 点（30 天）+ 学生再 +4,000 点（90 天）+ 每日签到 50 点，到 12/31</span><span class="rc">codearts.huaweicloud.com</span></div>
+      <div class="row" data-cat="ai nocard" data-name="WorkBuddy 国际版 DeepSeek 免费"><span class="rn">WorkBuddy 国际版</span><span class="rg">DeepSeek V4.1 Flash 免费，12/1–12/14，不扣点</span><span class="rc">workbuddy.ai</span></div>
+      <div class="row" data-cat="ai" data-name="豆包 瑞幸 入职礼"><span class="rn">豆包 × 瑞幸</span><span class="rg">在豆包客户端发「瑞幸豆包工作入职礼」，每号 1,000 工作积分，11/30–12/13</span><span class="rc">doubao.com/pc/luckin-campaign</span></div>
+      <div class="row" data-cat="ai" data-name="火山方舟 试用额度"><span class="rn">火山方舟（老活动）</span><span class="rg">新用户按模型给推理试用额度（控制台可见，如 50 万 token/模型）</span><span class="rc">⚠️ 需火山引擎账号 + 实名。<a href="https://free-ai-nav.pages.dev/en/" target="_blank" rel="noopener">free-ai-nav →</a></span></div>
+      <div class="row" data-cat="ai" data-name="Google AI Pro Ultra API 额度 变差"><span class="rn">⚠️ Google AI Pro/Ultra API 额度（变差了）</span><span class="rg">$10/月（Pro）/ $40（Ultra 5x）/ $100（Ultra 20x），12 个月有效，在 AI Studio 领取</span><span class="rc">领取的最低预付从 $5 涨到 <b>$30</b>（11/28–12/1 论坛大量吐槽）；Gemini 4 Argon/Carbon 12/1 起价格翻倍（$2→$4 入 / $10→$20 出，每百万）。<a href="https://enjoy.dev/blog/google-ai-pro-ultra-api-credits/" target="_blank" rel="noopener">enjoy.dev →</a></span></div>
+    </div>
+  </section>
+
+  <!-- ============ OTHER ============ -->
+  <section data-sec="other">
+    <div class="sec-head"><h2>其他福利</h2><span>订阅、游戏与杂项</span></div>
+    <div class="grid">
+
+      <article class="card" data-cat="other" data-name="Google AI Pro 学生免费一年">
+        <div class="card-top"><h3>Google AI Pro — 学生免费 1 年（美国）</h3></div>
+        <p class="get">1 年 Google AI Pro 免费（Gemini + 5TB），限美国高校学生、18+</p>
+        <div class="tags"><span class="tag cardreq">注册要绑付款方式</span><span class="tag deadline soon">12/31 前兑换</span></div>
+        <p class="catch"><b>坑：</b>试用结束自动扣 $19.99/月，不取消就扣；每年要重新验证学生身份。<b>⚠️ 新增提示：</b>非官方渠道（Jio 18 个月、24 个月批量开通）近期被谷歌批量取消；官方学生渠道 1 年免费仍有效，不要相信第三方批量开通。</p>
+        <p class="src">来源：<a href="https://undercut.deals/?sort=value&access=signup" target="_blank" rel="noopener">undercut.deals</a> · <a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日羊毛 digest</a></p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="ChatGPT Codex 额度重置">
+        <div class="card-top"><h3>OpenAI — ChatGPT/Codex 额度重置</h3></div>
+        <p class="get">ChatGPT + Codex 配额全球重置，自动生效</p>
+        <div class="tags"><span class="tag deadline">12/2 08:00</span></div>
+        <p class="catch">只是重置，不是新赠送。</p>
+        <p class="src">来源：<a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日 digest #280</a></p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="绝区零 3.4 免费罗宾 兑换码">
+        <div class="card-top"><h3>绝区零 3.4 — 免费 S 级罗宾 + 兑换码</h3></div>
+        <div class="code-row"><code class="code">ZENLESSGIFT</code><button class="copy" data-copy="ZENLESSGIFT">复制</button><code class="code">ZZZ30BANGBOO</code><button class="copy" data-copy="ZZZ30BANGBOO">复制</button><code class="code">ZZZSEASON3</code><button class="copy" data-copy="ZZZSEASON3">复制</button><code class="code">ZZZHSRCOLLAB</code><button class="copy" data-copy="ZZZHSRCOLLAB">复制</button></div>
+        <p class="get">3.4/3.5 版本期间登录送免费 S 级角色罗宾；兑换码在游戏内兑换，账号 10 级+</p>
+        <div class="tags"><span class="tag deadline soon">3.4 版本 12/2–1/12</span></div>
+        <p class="catch"><b>注意：</b><b>ZZZHSRCOLLAB</b> 来自韩国媒体、非 HoYoverse 官方，只能试试；直播码 SUNCHASER 已于 11/22 过期。</p>
+        <p class="src">来源：<a href="https://news.kardz.com/zh-cn/news/zzz-3-4-codes-free-robin-guide" target="_blank" rel="noopener">news.kardz.com</a></p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="Hanzo AI 免费层">
+        <div class="card-top"><h3>Hanzo AI — 免费层</h3><span class="tag warn">低可信</span></div>
+        <p class="get">34 个免费模型（聊天/代码/图像/视频/3D），帖子称无卡</p>
+        <p class="catch">单一 digest 来源，验证度低 —— 可以试，别依赖。</p>
+        <p class="src">来源：hanzo.ai（经 digest #266）</p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="FreeModel 每月100万 token">
+        <div class="card-top"><h3>FreeModel — 每 30 天 100 万 token</h3><span class="tag warn">低可信</span></div>
+        <p class="get">每 30 天 100 万免费 token，含 GPT-6.2 / Claude Haiku 5.5（名称按 digest 原文）</p>
+        <p class="catch">单一 digest 来源，模型名称未核实。</p>
+        <p class="src">来源：freemodel（经 digest #276）</p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="Antigravity 免费层 缩水">
+        <div class="card-top"><h3>⚠️ Antigravity — 免费层缩水</h3></div>
+        <p class="get">免费层现在只剩 Gemini 4 Hydrogen，11/30 移除了 5 个模型</p>
+        <p class="catch">之前靠其他免费模型的，注意已经没了。<b>⚠️ 新增风险提示（2026-12-04）：</b>聚合第 304 期称安全审查会悄悄消耗周额度 5%–20% 且无法关闭，多名用户确认。</p>
+        <p class="src">来源：<a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">digest #269</a> · <a href="https://linux.do/t/topic/3301566" target="_blank" rel="noopener">linux.do 帖子</a> · <a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">聚合第 304 期</a></p>
+      </article>
+
+      <article class="card soldout" data-cat="other" data-name="Livealrminal 免费 VPS 避雷">
+        <div class="card-top"><h3>❌ Livealrminal 免费 VPS — 多数人避雷</h3></div>
+        <p class="catch"><b>申请要手持身份证拍自拍视频，且不接受中国大陆身份证。</b>高 KYC、低信任，不建议碰。</p>
+        <p class="src">来源：<a href="https://www.nodeseek.com/post-1095897-1" target="_blank" rel="noopener">nodeseek 帖子</a></p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="FDC Servers 安全事件">
+        <div class="card-top"><h3>⚠️ FDC Servers 安全事件</h3></div>
+        <p class="catch">11/24–26 发生未授权管理员访问，该环境内的凭据按已泄露处理。<b>在用 FDC 的：轮换 root/管理员/服务密码和 SSH key，并检查 11/20 之后的日志。</b></p>
+        <p class="src">来源：<a href="https://lowendtalk.com/discussion/224261/fdc-servers-security-incident" target="_blank" rel="noopener">LowEndTalk</a></p>
+      </article>
+
+      <article class="card" data-cat="other nocard" data-name="Proton Pass Basic 免费">
+        <div class="card-top"><h3><a href="https://proton.me/business/blog/proton-pass-basic" target="_blank" rel="noopener">Proton Pass Basic — 小团队免费密码管理器</a></h3><span class="tag star">⭐ 永久免费</span></div>
+        <p class="get">30 人以下小团队免费：共享 vault、无限条目、内置 2FA、passkey、每人 10 个邮箱别名</p>
+        <p class="how"><b>领法：</b>在 Proton Pass 官网开通 Basic 计划（发布于 2026-12-02）。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline ok">永久免费</span></div>
+        <p class="catch"><b>坑：</b>无活动日志、SSO 等管理功能。</p>
+        <p class="src">来源：<a href="https://proton.me/business/blog/proton-pass-basic" target="_blank" rel="noopener">proton.me 官方博客</a></p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="Google Antigravity 对港澳开放">
+        <div class="card-top"><h3>Google Antigravity — 对港澳开放</h3></div>
+        <p class="get">2026-12-03 谷歌更新 FAQ，支持地区新增香港、澳门，港澳用户免 VPN、不用改账号地区可直接登录 Antigravity（AI 代理编程平台）；免费入门版每周刷新基础代理配额 + 无限代码补全，默认用 Gemini 4 Hydrogen</p>
+        <p class="how"><b>领法：</b>港澳用户直接登录 Antigravity 使用免费入门版。</p>
+        <div class="tags"><span class="tag deadline ok">无固定截止 · 长期开放</span></div>
+        <p class="catch"><b>坑：</b>Pro（HK$158/月）才解锁 Gemini 4 Carbon/Neon；Claude 系列在港仍受地区限制；账号地区、付款地址、网络出口三层不对齐仍可能被挡。</p>
+        <p class="src">来源：<a href="https://www.ithome.com/1/036/558.htm" target="_blank" rel="noopener">ithome.com</a> · <a href="https://www.techritual.com/2026/12/03/610597/" target="_blank" rel="noopener">techritual.com</a></p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="CloudBlast Spaceyard 10欧元额度抽奖">
+        <div class="card-top"><h3><a href="https://lowendtalk.com/discussion/224480/spaceyard-by-cloudblast-disposable-linux-windows-ai-sandboxes-for-ai-agents-giveaway" target="_blank" rel="noopener">CloudBlast Spaceyard — €10 额度抽奖</a></h3></div>
+        <p class="get">向 3 名 LowEndTalk 会员各赠送 €10（约 $11）额度，可用于 Spaceyard、CloudBlast VPS 或 Workers；14 天内随机抽取</p>
+        <p class="how"><b>领法：</b>在 LowEndTalk 活动帖下评论说明用途或直接写「LAUNCH ME」参与。</p>
+        <div class="tags"><span class="tag deadline soon">约 2026-12-17 截止（发帖 2026-12-03 称 14 天内抽取，按发帖日推算）</span></div>
+        <p class="catch"><b>坑：</b>抽奖性质，仅 3 名，中奖率低；正常使用是按分钟计费的付费服务（Ubuntu 2 核 4G €0.0377/小时、Windows €0.0475/小时），新账号需先存 €10，无免费试用。</p>
+        <p class="src">来源：<a href="https://lowendtalk.com/discussion/224480/spaceyard-by-cloudblast-disposable-linux-windows-ai-sandboxes-for-ai-agents-giveaway" target="_blank" rel="noopener">LowEndTalk 活动帖</a></p>
+      </article>
+
+      <article class="card" data-cat="other" data-name="百度网盘库库 签到 SVIP">
+        <div class="card-top"><h3><a href="https://kuku.baidu.com/" target="_blank" rel="noopener">百度网盘库库 — 第二期签到送 SVIP 月卡</a></h3></div>
+        <p class="get">连续签到 30 天送 SVIP 月卡</p>
+        <p class="how"><b>领法：</b>在库库活动页连续签到 30 天；活动 2026-12-05 至 2027-01-18。</p>
+        <div class="tags"><span class="tag deadline soon">2026-12-05 至 2027-01-18</span></div>
+        <p class="catch"><b>坑：</b>要连签满 30 天才发，断签可能作废，留意活动规则。</p>
+        <p class="src">来源：<a href="https://kuku.baidu.com/" target="_blank" rel="noopener">kuku.baidu.com</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ STATUS ============ -->
+  <section data-sec="status">
+    <div class="sec-head"><h2>你关注过的那些 — 现在什么状态</h2><span>12/4 复查</span></div>
+    <div class="status-grid">
+      <div class="scard" data-cat="status" data-name="GratisVPS 状态"><span class="dot warn"></span><div><h3>GratisVPS ⚠️ 仍在列，但风险提示拉满</h3><p>2 核/2G/40G NVMe/5TB 每月，1 年，无卡，共享 IPv4+IPv6，申请制（学生/教师/创作者）。<b>风险提示：</b>Trustpilot 仅 1.8 分，18 条评价中 94% 为一星；官网与订购页配置说法不一（2 核 6GB/120GB/独立 IP 与 2 核 2GB/40GB/共享 IP 两种版本并存）；免费期限出现永久、120 天、一年三种说法；多名用户反映注册后长期 Pending、收不到开通邮件、客服无回复。<a href="https://x.com/Leo_zhang2018/status/2128014250673328585" target="_blank" rel="noopener">X 帖子（风险汇总）</a> · <a href="https://x.com/milesfroqx/status/2127779771983470989" target="_blank" rel="noopener">X 帖子</a> —— 你那台 vps-jp-01 的激活进度不在这次公开信息里，以账号实际状态为准。</p></div></div>
+      <div class="scard" data-cat="status" data-name="Kamatera 状态"><span class="dot warn"></span><div><h3>Kamatera $100 试用 ⚠️ 「无卡」说法有争议</h3><p>仍是 $100/30 天，但：11/23 的指南说只需邮箱；11 月的实测帖说要绑卡（小额验证预授权，卡不行就 $10 PayPal 押金），限 1 台、不可退。<b>按「要卡」看待，直到实测证明不用。</b><a href="https://webhostingadvices.com/cloud-server-free-trial-no-credit-card/" target="_blank" rel="noopener">来源</a></p></div></div>
+      <div class="scard" data-cat="status" data-name="Azure for Students 状态"><span class="dot ok"></span><div><h3>Azure for Students ✅ 仍在</h3><p>$100/12 个月，无卡，全日制学生 18+，学校邮箱，每年可续。<a href="https://aiymao.com/guides/azure-for-students-guide/" target="_blank" rel="noopener">指南</a></p></div></div>
+      <div class="scard" data-cat="status" data-name="serv00 状态"><span class="dot warn"></span><div><h3>serv00 ⚠️ 注册重新开放</h3><p>3GB/512MB/SSH，无卡。<b>注册已重新开放</b>，注册后等审核邮件；部分用户反映收不到邮件。90 天不登录会删号。<a href="https://linux.do/t/topic/3287471" target="_blank" rel="noopener">linux.do 帖子</a> · <a href="https://aifree.dev/offer/serv00-free-hosting" target="_blank" rel="noopener">来源</a></p></div></div>
+      <div class="scard" data-cat="status" data-name="Altare 状态"><span class="dot warn"></span><div><h3>Altare ⚠️ 已降配</h3><p>11 月初的 6GB 已成过去：新号现在 4GB / 1.25 CPU / 40GB，最多 2 个容器（原先最多 4 个）；启动需绑 Discord；斯德哥尔摩常是唯一有容量的区，美/新经常满。是容器沙盒，不是完整 VPS；新服务商，来历不明。<a href="https://lichuanyang.top/en/posts/16103/" target="_blank" rel="noopener">来源</a></p></div></div>
+      <div class="scard" data-cat="status" data-name="AlaVPS 状态"><span class="dot warn"></span><div><h3>AlaVPS ⚠️ 未核实</h3><p>Guru99 列了个免费 VPS 1 套餐（1 核/100GB/1000GB 流量/cPanel，邮箱注册无卡），但服务商来历信息极少，12/2 没找到独立实测，别当可信选项。<a href="https://www.guru99.com/best-free-vps-hosting.html" target="_blank" rel="noopener">来源</a></p></div></div>
+      <div class="scard" data-cat="status" data-name="RackNerd 状态"><span class="dot gone"></span><div><h3>RackNerd $10.99/年 ❌ 没了</h3><p>2026 黑五实际是 $15.98/年（1GB，11/22），也已结束；Specials 页回到日常 $21.99/年（1GB）。12 月没有 $10.99 这个价。<a href="https://www.vpscompass.com/racknerd-review/" target="_blank" rel="noopener">来源</a></p></div></div>
+      <div class="scard" data-cat="status" data-name="IBM Tavily Speechmatics 状态"><span class="dot ok"></span><div><h3>IBM / Tavily / Speechmatics ✅ 都还在</h3><p>IBM 码组 12/31 全过期（见上）；Tavily 1,000 额度/月无卡（12/1 核实）；Speechmatics $100 无卡、12 个月有效。</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ OPEN QUESTIONS ============ -->
+  <section data-sec="notes">
+    <div class="sec-head"><h2>没查清的，先说清</h2><span>别当定论</span></div>
+    <div class="note">
+      <ul>
+        <li><b>Kamatera 到底要不要卡：</b>来源直接打架（11/23 指南说不要，11 月实测说要卡或 $10 PayPal）。这次调研没有实际注册测试，未定论。</li>
+        <li><b>Muse 送多少 token：</b>10 亿 vs 100 亿两种说法并存，Meta 没发官方帮助文档；个人码有次数上限（如 30 次），可能已经被领满。</li>
+        <li><b>小服务商能活多久：</b>Altare、AlaVPS、VPSFree、switched.cloud、NeoHeberg 都是小/新服务商，无 SLA，容量和条款随时可能变或直接消失 —— 免费机别放重要数据。</li>
+        <li><b>AWS Amplify「社交注册免卡」：</b>只有一个二手来源这么说；AWS 通常要卡/身份验证，未证实。</li>
+        <li><b>X 帖子原文多数没打开：</b>x.com 有限流/要登录，digest 里的 X 条目多经二手摘要转述，页面上已标注。</li>
+        <li><b>Hanzo / FreeModel / KreatorFlow / deAPI：</b>单来源或只有聚合站收录，未独立核实。</li>
+        <li><b>所有「无卡」标记</b>都是按所引页面上的说法标的，没有逐个实际注册验证过。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SOURCES ============ -->
+  <section data-sec="sources">
+    <div class="sec-head"><h2>消息都从哪些渠道来</h2><span>每天早晚各刷新一次</span></div>
+    <div class="channels">
+      <div class="chan"><h3>每日羊毛 digest <span>· news.linkeverythingy.com</span></h3><p>每日汇总贴，免费 VPS、域名、AI 额度的大头来自这里，本页不少条目经它转述。</p></div>
+      <div class="chan"><h3>X（Twitter）</h3><p>VPS 与羊毛类账号的发帖（如 VPSLabHQ）。x.com 直连受限，原文多数没打开，多经 digest 与聚合号转述，卡片里已逐条标注。</p></div>
+      <div class="chan"><h3>LINUX DO <span>· 福利羊毛版块</span></h3><p>国内羊毛帖的主要来源，Leaflow、Nodaroo、中国电信 TeleAgent 等条目出自这里。</p></div>
+      <div class="chan"><h3>HostLoc</h3><p>老牌主机论坛的优惠与免费帖，偏 VPS 和域名。</p></div>
+      <div class="chan"><h3>LowEndTalk</h3><p>英文 VPS 社区，商家特价、抽奖和事故通报（如 DediRock、SmartHost、FDC 事件）多来自这里。</p></div>
+      <div class="chan"><h3>Reddit <span>· r/freebies</span></h3><p>英文免费福利版块，补充海外订阅与软件类福利。</p></div>
+      <div class="chan"><h3>清单与聚合站</h3><p>aihr.wang 月度清单、aicredits.tech、Perq、undercut.deals、primekhatab 等，AI 额度与注册送类条目主要靠它们汇总。</p></div>
+      <div class="chan"><h3>服务商官网与活动页</h3><p>腾讯云、Proton、packet.ai 等官方页面，用来复核价格、库存和截止时间 —— 最终以官网为准。</p></div>
+    </div>
+    <p class="src-note">刷新节奏：每天早上 08:00 汇总过去 24 小时出现的新条目；晚上 20:00 再补一次近 12 小时的，并复核当天到期的条目、把已过期的标出来。逐条来源都标在每张卡片下方。</p>
+  </section>
+
+  <div class="empty hidden" id="empty">没有匹配的条目，换个关键词或筛选试试。</div>
+
+  <footer>
+    数据来源（2026 年 12 月 7 日早上刷新）：每日羊毛 digest（news.linkeverythingy.com）、aihr.wang 月度清单、aicredits.tech、Perq（12/1 核实）、undercut.deals（12/1 更新）、各服务商官网与 LowEndTalk 帖子等，逐条来源已标在每张卡片下。这是一份 12/7 早上刷新的快照，价格、库存和兑换码随时会变，领取前以官方页面为准。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var filter='all', q='';
+  var items=[].slice.call(document.querySelectorAll('[data-cat]'));
+  var sections=[].slice.call(document.querySelectorAll('section[data-sec]'));
+  var countEl=document.getElementById('count');
+  var emptyEl=document.getElementById('empty');
+  // 已过期 / 已抢光的卡片沉到各自分区末尾，前面加一条分隔线
+  [].forEach.call(document.querySelectorAll('.grid'), function(grid){
+    var cards=[].slice.call(grid.children).filter(function(c){return c.classList.contains('card');});
+    var gone=cards.filter(function(c){return c.classList.contains('soldout');});
+    if(!gone.length || gone.length===cards.length) return;
+    gone.forEach(function(c){ grid.appendChild(c); });
+    var div=document.createElement('div');
+    div.className='gone-divider';
+    div.textContent='以下已过期 / 已抢光';
+    grid.insertBefore(div, gone[0]);
+  });
+  // 状态区里已经「没了」的条目也沉底
+  var sg=document.querySelector('.status-grid');
+  if(sg){
+    [].slice.call(sg.querySelectorAll('.scard')).forEach(function(c){
+      if(c.querySelector('.dot.gone')) sg.appendChild(c);
+    });
+  }
+  function apply(){
+    var shown=0;
+    items.forEach(function(el){
+      var cats=(el.getAttribute('data-cat')||'').split(' ');
+      var okF = filter==='all' || cats.indexOf(filter)>=0;
+      var okQ = !q || (el.textContent.toLowerCase().indexOf(q)>=0);
+      var ok = okF && okQ;
+      el.classList.toggle('hidden', !ok);
+      if(ok) shown++;
+    });
+    sections.forEach(function(sec){
+      var kids=[].slice.call(sec.querySelectorAll('[data-cat]'));
+      var any = kids.length===0 || kids.some(function(el){return !el.classList.contains('hidden');});
+      sec.classList.toggle('hidden', !any);
+    });
+    // 分隔线只在还有可见的过期卡时显示
+    [].forEach.call(document.querySelectorAll('.gone-divider'), function(d){
+      var anyGone=false, n=d.nextElementSibling;
+      while(n){
+        if(n.classList && n.classList.contains('soldout') && !n.classList.contains('hidden')){ anyGone=true; break; }
+        n=n.nextElementSibling;
+      }
+      d.classList.toggle('hidden', !anyGone);
+    });
+    emptyEl.classList.toggle('hidden', shown>0);
+    countEl.textContent = '共 '+items.length+' 条，当前显示 '+shown+' 条';
+  }
+  document.getElementById('filters').addEventListener('click', function(e){
+    var b=e.target.closest('.fbtn'); if(!b) return;
+    [].forEach.call(document.querySelectorAll('.fbtn'), function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    filter=b.getAttribute('data-f');
+    apply();
+  });
+  document.getElementById('search').addEventListener('input', function(e){
+    q=e.target.value.trim().toLowerCase();
+    apply();
+  });
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('.copy'); if(!b) return;
+    var text=b.getAttribute('data-copy');
+    function done(){ b.textContent='已复制'; b.classList.add('done'); setTimeout(function(){b.textContent='复制'; b.classList.remove('done');},1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(err){}
+      document.body.removeChild(ta);
+    }
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
