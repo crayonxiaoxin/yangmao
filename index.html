@@ -79,11 +79,12 @@
   .sec-head span{font-family:var(--mono);color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right}
   section>h3{font-family:var(--mono);font-weight:700}
   section>h3::before{content:"// ";color:var(--muted);font-weight:500}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  @media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
 
   /* cards —— 直角、发丝线、无阴影 */
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:15px 16px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s ease}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:15px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .15s ease}
+  .card p,.card h3,.row .rg,.row .rc{overflow-wrap:break-word}
   .card:hover{border-color:var(--strong)}
   .card.soldout{opacity:.55}
   .card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -98,7 +99,7 @@
   .catch{font-size:12.5px;color:var(--muted);background:var(--surface2);padding:8px 10px;margin:0}
   .catch b{color:var(--ink)}
   .tags{display:flex;flex-wrap:wrap;gap:5px}
-  .tag{font-family:var(--mono);font-size:11px;font-weight:500;padding:2px 7px;border:1px solid var(--line);background:transparent;color:var(--muted);white-space:nowrap;line-height:1.5}
+  .tag{font-family:var(--mono);font-size:11px;font-weight:500;padding:2px 7px;border:1px solid var(--line);background:transparent;color:var(--muted);line-height:1.5;min-width:0}
   .tag.nocard{color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,transparent)}
   .tag.cardreq{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent)}
   .tag.kyc{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 55%,transparent)}
@@ -191,17 +192,16 @@
 
   <header class="head">
     <h1>最近羊毛合集</h1>
-    <p class="sub">免费 VPS、免费/特价域名、兑换码、AI 额度与其他福利 —— 覆盖最近约一周（11 月底至 12 月 7 日）在 X 与网上出现的信息，中英文来源都有。</p>
-    <p class="meta">数据核查时间：<b>2026 年 12 月 7 日晚上刷新</b> · 所有条目均为当天在搜索索引/已打开页面中查到的，<b>没有逐个实际注册验证</b>；单来源、小服务商的条目请按“未验证”看待。</p>
+    <p class="sub">免费 VPS、免费/特价域名、兑换码、AI 额度与其他福利 —— 覆盖最近约一周（11 月底至 12 月 8 日）在 X 与网上出现的信息，中英文来源都有。</p>
+    <p class="meta">数据核查时间：<b>2026 年 12 月 8 日早上刷新</b> · 所有条目均为当天在搜索索引/已打开页面中查到的，<b>没有逐个实际注册验证</b>；单来源、小服务商的条目请按“未验证”看待。</p>
   </header>
 
   <div class="urgent" role="region" aria-label="马上截止">
     <h2>⏰ 先抢这些 —— 按截止时间排</h2>
     <ul>
-      <li><span class="when">12/7 23:00 截止</span><span><a href="#manus-mx">Manus 墨西哥 App of the Day — 10 万 Credits</a>（2026-12-07 23:00 CST 截止，仅墨西哥地区）。</span></li>
-      <li><span class="when">12/7 今天到期</span><span><a href="#jiaoyin">交银理财「冬信拆礼」抽 2 元微信立减金</a>（兑换码有效期只到今天 2026-12-07，逾期作废）。</span></li>
-      <li><span class="when">12/7 截止</span><span><a href="#photoroom">PhotoRoom Max 免费 1 个月</a>（码 PHOTOBFCM，2026-12-07 截止，具体时刻未公布）。</span></li>
-      <li><span class="when">12/7 截止</span><span><a href="#domain-com">Domain.com — 全站码 CC9 / Y7W</a>（码到 2026-12-07）。</span></li>
+      <li><span class="when">12/8 截止申请</span><span><a href="#kimi-science">Kimi for Science — 最高 $20,000 额度</a>（12/8 截止申请，审核制，非注册即得）。</span></li>
+      <li><span class="when">12/9 截止</span><span><a href="#wuwen">无问 AI — 12 月兑换码</a>（限量包 12/9 截止）。</span></li>
+      <li><span class="when">约 12/11 截止</span><span><a href="#mlh-spacexai">MLH × SpaceXAI — 1 个月 X Premium + Grok 免费</a>（约 12/11 截止）。</span></li>
     </ul>
   </div>
 
@@ -277,6 +277,15 @@
         <div class="tags"><span class="tag kyc">大概率需腾讯云实名 ⚠️</span><span class="tag deadline soon">到 12/31 · 每天 00:00 刷新库存</span></div>
         <p class="catch"><b>坑：</b>每日库存有限：新购 900 台、续费 50+50 台，先到先得。</p>
         <p class="src">来源：<a href="https://developer.cloud.tencent.com/article/2727729" target="_blank" rel="noopener">腾讯云开发者社区</a> · <a href="https://cloud.tencent.com/act/pro/lighthouseagent" target="_blank" rel="noopener">活动页</a></p>
+      </article>
+
+      <article class="card" data-cat="vps" data-name="腾讯云 OpenClaw 云服务器 免费领">
+        <div class="card-top"><h3><a href="https://cloud.tencent.com/act/pro/datamigration" target="_blank" rel="noopener">腾讯云 OpenClaw — 云服务器免费领 1 个月</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">免费领 1 个月 OpenClaw 云服务器；聚合称配置为 2 核 4G、50G 硬盘、含 1000 AI 积分</p>
+        <p class="how"><b>领法：</b>注册腾讯云账号后在活动页领取；把本地 QClaw/OpenClaw 数据迁移到腾讯云成功后，再免费续 3 个月。每日限量，先到先得。</p>
+        <div class="tags"><span class="tag kyc">需注册腾讯云账号</span><span class="tag deadline soon">截止 2026-12-24（未验证）</span></div>
+        <p class="catch"><b>坑：</b>截止时间与配置来自聚合转述，未验证；每日限量，先到先得。</p>
+        <p class="src">来源：<a href="https://cloud.tencent.com/act/pro/datamigration" target="_blank" rel="noopener">腾讯云活动页</a> · <a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 328 期</a></p>
       </article>
 
       <article class="card" data-cat="vps nocard" data-name="switched.cloud 免费 VPS">
@@ -519,12 +528,12 @@
         <p class="src">来源：<a href="https://smartwp.com/wordpress-black-friday-deals/" target="_blank" rel="noopener">smartwp.com</a></p>
       </article>
 
-      <article class="card" id="domain-com" data-cat="domain" data-name="Domain.com 7折">
-        <div class="card-top"><h3>Domain.com — 7 折</h3></div>
+      <article class="card soldout" id="domain-com" data-cat="domain" data-name="Domain.com 7折 已过期">
+        <div class="card-top"><h3>Domain.com — 7 折</h3><span class="tag warn">❌ 已过期</span></div>
         <div class="code-row"><code class="code">NSDOMAINS30</code><button class="copy" data-copy="NSDOMAINS30">复制</button><span style="font-size:13px">.com/.net/.org/.info/.biz/.us 减 30%</span></div>
         <p class="desc">全站 30% 码 <b>Y7W</b> / <b>CC9</b>（11/23–12/7）；新注册 .com/.net/.org/.info/.biz/.us 送免费 .online。</p>
-        <div class="tags"><span class="tag deadline soon">CC9/Y7W 到 12/7</span></div>
-        <p class="catch"><b>坑：</b>续费自动扣款；溢价域名除外。</p>
+        <div class="tags"><span class="tag warn">❌ 已过期（全站码 CC9 / Y7W 到 2026-12-07）</span></div>
+        <p class="catch"><b>已过期：</b>全站码 CC9 / Y7W 已于 2026-12-07 到期。<b>原坑：</b>续费自动扣款；溢价域名除外。</p>
         <p class="src">来源：<a href="https://hostadvice.com/hosting-company/domain-com-coupons/domain-com-domain-coupons/" target="_blank" rel="noopener">hostadvice</a> · <a href="https://voucheralarm.com/us/shop/domain-com/" target="_blank" rel="noopener">voucheralarm</a></p>
       </article>
 
@@ -582,13 +591,22 @@
     <div class="sec-head"><h2>支付立减金</h2><span>微信 / 支付宝 / 云闪付 · 银行卡活动</span></div>
     <div class="grid">
 
-      <article class="card" id="jiaoyin" data-cat="pay other" data-name="交银理财 冬信拆礼 2元微信立减金">
-        <div class="card-top"><h3>交银理财「冬信拆礼」— 抽 2 元微信立减金</h3><span class="tag deadline">今天到期</span></div>
+      <article class="card soldout" id="jiaoyin" data-cat="pay other" data-name="交银理财 冬信拆礼 2元微信立减金 已过期">
+        <div class="card-top"><h3>交银理财「冬信拆礼」— 抽 2 元微信立减金</h3><span class="tag warn">❌ 已过期</span></div>
         <p class="get">抽 2 元微信立减金 · 共 2 万份 · 满 2.01 元减 2 元</p>
         <p class="how"><b>领法：</b>在「交银理财」公众号菜单栏的兑换入口兑换。</p>
-        <div class="tags"><span class="tag deadline">兑换码只到今天 2026-12-07 · 逾期作废</span><span class="tag">每人限领 1 份</span></div>
-        <p class="catch"><b>支持的卡：</b>交通银行、工商银行、建设银行、中国银行、农业银行、邮政储蓄、招商银行的借记卡或信用卡。立减金自领取日起 7 天内有效。</p>
+        <div class="tags"><span class="tag warn">❌ 已过期（兑换码有效期只到 2026-12-07）</span><span class="tag">每人限领 1 份</span></div>
+        <p class="catch"><b>已过期：</b>兑换码有效期只到 2026-12-07，已过期。<b>支持的卡：</b>交通银行、工商银行、建设银行、中国银行、农业银行、邮政储蓄、招商银行的借记卡或信用卡。立减金自领取日起 7 天内有效。</p>
         <p class="src">来源：新浪财经（交银理财）</p>
+      </article>
+
+      <article class="card" data-cat="pay other" data-name="兴业银行 银联卡 1分钱 公交地铁">
+        <div class="card-top"><h3>兴业银行银联卡 — 1 分钱坐公交地铁</h3></div>
+        <p class="get">兴业 62 开头银联信用卡，用兴业生活 App 乘车码坐公交地铁，1 分钱乘车，最高立减 2 元，月限 10 次</p>
+        <p class="how"><b>领法：</b>持兴业 62 开头银联信用卡，在兴业生活 App 用乘车码乘车支付即可。</p>
+        <div class="tags"><span class="tag">指定城市</span><span class="tag deadline soon">2026-12-07 至 2026-12-31</span></div>
+        <p class="catch"><b>适用地区：</b>上海、广州、杭州、郑州、济南、天津、长沙等指定城市（全国性活动，但限指定城市）。</p>
+        <p class="src">来源：<a href="https://bank.vooqqqm.com/activities/topics/unionpay.html" target="_blank" rel="noopener">羊毛助手银行优惠汇总（银联专题）</a></p>
       </article>
 
       <article class="card" data-cat="pay other" data-name="农行 App 省钱月卡 5元立减金">
@@ -720,26 +738,26 @@
         <p class="src">来源：<a href="https://www.aipromonow.com/en/deals?tag=%E9%99%90%E6%97%B6" target="_blank" rel="noopener">aipromonow.com</a></p>
       </article>
 
-      <article class="card" id="manus-mx" data-cat="ai urgent" data-name="Manus 墨西哥 10万 Credits">
-        <div class="card-top"><h3><a href="https://manus.im/events/mexico-app-of-the-day-202612" target="_blank" rel="noopener">Manus — 墨西哥 App of the Day 10 万 Credits</a></h3></div>
+      <article class="card soldout" id="manus-mx" data-cat="ai" data-name="Manus 墨西哥 10万 Credits 已过期">
+        <div class="card-top"><h3><a href="https://manus.im/events/mexico-app-of-the-day-202612" target="_blank" rel="noopener">Manus — 墨西哥 App of the Day 10 万 Credits</a></h3><span class="tag warn">❌ 已过期</span></div>
         <p class="get">10 万 Credits（价值 $500），墨西哥地区新老用户可领</p>
         <p class="how"><b>领法：</b>在活动页领取；活动 2026-12-04 15:00 UTC 至 2026-12-07 15:00 UTC。</p>
-        <div class="tags"><span class="tag kyc">仅限墨西哥地区</span><span class="tag deadline">⏰ 2026-12-07 23:00 CST 截止</span></div>
-        <p class="catch"><b>坑：</b>其他地区打开活动页会显示不可用。</p>
+        <div class="tags"><span class="tag kyc">仅限墨西哥地区</span><span class="tag warn">❌ 已过期（2026-12-07 23:00 CST 截止）</span></div>
+        <p class="catch"><b>已过期：</b>活动已于 2026-12-07 23:00 CST 截止。<b>原坑：</b>其他地区打开活动页会显示不可用。</p>
         <p class="src">来源：<a href="https://manus.im/events/mexico-app-of-the-day-202612" target="_blank" rel="noopener">manus.im 活动页</a></p>
       </article>
 
-      <article class="card" id="photoroom" data-cat="ai urgent" data-name="PhotoRoom Max 免费 1 个月 PHOTOBFCM">
-        <div class="card-top"><h3>PhotoRoom — Max 免费 1 个月</h3><span class="tag warn">未验证</span></div>
+      <article class="card soldout" id="photoroom" data-cat="ai" data-name="PhotoRoom Max 免费 1 个月 PHOTOBFCM 已过期">
+        <div class="card-top"><h3>PhotoRoom — Max 免费 1 个月</h3><span class="tag warn">❌ 已过期</span></div>
         <div class="code-row"><code class="code">PHOTOBFCM</code><button class="copy" data-copy="PHOTOBFCM">复制</button><span style="font-size:13px">黑五/网一活动码</span></div>
         <p class="get">所有 MAX 订阅免费 1 个月（黑五/网一活动）</p>
         <p class="how"><b>领法：</b>在 PhotoRoom 结账时输入兑换码 PHOTOBFCM。</p>
-        <div class="tags"><span class="tag cardreq">结账时可能需要绑卡（以结账页为准）</span><span class="tag deadline">⏰ 2026-12-07 截止（具体时刻未公布，以官网结账页为准）</span></div>
-        <p class="catch"><b>坑：</b>MAX 正常价约 $34.99/月（按月付）或 $20.99/月（按年付），免费月结束后自动按原价续费，记得及时取消。<b>未验证：</b>未在 photoroom.com 官网亲自核实，依据为多家优惠站 —— dontpayfull 有用户 11 月 18 日实测结账成功、12 月 6 日仍显示有效，dealcatcher 与 lovecoupons 均写 12 月 7 日到期，aicredits.tech 12 月 6 日更新的文章也写 PhotoRoom 免费月 12 月 7 日结束。<b>补充：</b>部分来源写 12 月 8 日结束，具体以官网结账页为准；免费月后自动按原价续费，记得及时取消。</p>
+        <div class="tags"><span class="tag cardreq">结账时可能需要绑卡（以结账页为准）</span><span class="tag warn">❌ 已过期（2026-12-07 截止，dealcatcher 已列为 12 月 7 日过期）</span></div>
+        <p class="catch"><b>已过期：</b>活动已于 2026-12-07 截止，dealcatcher 已将其列为 12 月 7 日过期。<b>原坑：</b>MAX 正常价约 $34.99/月（按月付）或 $20.99/月（按年付），免费月结束后自动按原价续费，记得及时取消。<b>未验证：</b>未在 photoroom.com 官网亲自核实，依据为多家优惠站 —— dontpayfull 有用户 11 月 18 日实测结账成功、12 月 6 日仍显示有效，dealcatcher 与 lovecoupons 均写 12 月 7 日到期，aicredits.tech 12 月 6 日更新的文章也写 PhotoRoom 免费月 12 月 7 日结束。<b>补充：</b>部分来源曾写 12 月 8 日结束；免费月后自动按原价续费，记得及时取消。</p>
         <p class="src">来源：<a href="https://www.dontpayfull.com/at/photoroom.com" target="_blank" rel="noopener">dontpayfull.com</a> · <a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
       </article>
 
-      <article class="card" data-cat="ai" data-name="MLH SpaceXAI X Premium Grok 免费">
+      <article class="card" id="mlh-spacexai" data-cat="ai" data-name="MLH SpaceXAI X Premium Grok 免费">
         <div class="card-top"><h3>MLH × SpaceXAI — 1 个月 X Premium + Grok 免费</h3></div>
         <p class="get">1 个月 X Premium + Grok 免费（价值 $30）</p>
         <p class="how"><b>领法：</b>MLH 账号与 GitHub 均需 30 天以上并完成手机验证 → 在 ghw.mlh.com 注册本周 Global Hack Week（Open Source Week，12/4–12/10）并 check in → 参加 SpaceXAI 挑战 → 约 20 小时后 MLH 发邮件「Get free partner offers at Global Hack Week」，内含个人领取链接 → 在 grok.com/plans/referral 兑换，$0 开通。</p>
@@ -1112,7 +1130,7 @@
         <p class="get">AI 编程工具，多 Agent 并行跑仓库任务（桌面 App + CLI，需自带模型 API Key）；SLAY HACKS 2026 参赛者领 1 个月 Pro 免费，前 2 名队伍再得 1 年免费</p>
         <p class="how"><b>领法：</b>先在 Devpost 注册参加 SLAY HACKS 2026，下载 DevSwarm 并添加仓库，在 app.devswarm.ai/account 输码。</p>
         <div class="tags"><span class="tag nocard">领码免绑卡</span><span class="tag deadline soon">码截止 2026-12-31 · 比赛投稿截止 2026-12-07</span></div>
-        <p class="catch"><b>坑：</b>须参赛才有资格。<b>补充：</b>SLAY HACKS 2026 投稿截止 2026-12-07（今日）；兑换码本身有效期到 2026-12-31，仅限已参赛者使用。</p>
+        <p class="catch"><b>坑：</b>须参赛才有资格。<b>补充：</b>SLAY HACKS 投稿已于 2026-12-07 截止，未参赛者已无法参与；已参赛者兑换码可用到 2026-12-31。</p>
         <p class="src">来源：<a href="https://www.primekhatab.in/" target="_blank" rel="noopener">primekhatab.in（DevSwarm 条目）</a></p>
       </article>
 
@@ -1327,7 +1345,7 @@
   <div class="empty hidden" id="empty">没有匹配的条目，换个关键词或筛选试试。</div>
 
   <footer>
-    数据来源（2026 年 12 月 7 日晚上刷新）：每日羊毛 digest（news.linkeverythingy.com）、aihr.wang 月度清单、aicredits.tech、Perq（12/1 核实）、undercut.deals（12/1 更新）、各服务商官网与 LowEndTalk 帖子等，逐条来源已标在每张卡片下。这是一份 12/7 晚上刷新的快照，价格、库存和兑换码随时会变，领取前以官方页面为准。
+    数据来源（2026 年 12 月 8 日早上刷新）：每日羊毛 digest（news.linkeverythingy.com）、aihr.wang 月度清单、aicredits.tech、Perq（12/1 核实）、undercut.deals（12/1 更新）、各服务商官网与 LowEndTalk 帖子等，逐条来源已标在每张卡片下。这是一份 12/8 早上刷新的快照，价格、库存和兑换码随时会变，领取前以官方页面为准。
   </footer>
 </div>
 
