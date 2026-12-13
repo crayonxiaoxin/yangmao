@@ -34,6 +34,10 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  /* 筛选时内容高度骤变，关掉滚动锚定，避免浏览器把位置钳到页面底部 */
+  html,body{overflow-anchor:none}
+  /* 页内锚点（紧急条链接）不被吸顶栏遮住 */
+  .card[id],section[id]{scroll-margin-top:148px}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
   ::selection{background:var(--ink);color:var(--bg)}
@@ -61,15 +65,38 @@
   .urgent a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
   /* toolbar —— 吸顶、发丝线分隔、无模糊 */
-  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;margin-top:6px;border-bottom:1px solid var(--line)}
-  .search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:14px;outline:none}
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;margin-top:6px;border-bottom:1px solid var(--line)}
+  .search{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:14px;outline:none}
   .search::placeholder{color:var(--muted)}
   .search:focus{border-color:var(--strong)}
+  .filter-toggle{display:none}
+  .panel-head{display:none}
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;padding:7px 14px;font-family:var(--mono);font-size:13px;cursor:pointer;min-height:36px;font-weight:500;transition:border-color .15s ease,background .15s ease,color .15s ease}
   .fbtn:hover{border-color:var(--strong)}
   .fbtn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:9px}
+  .count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* 手机：吸顶栏只留一行（搜索 + 筛选按钮），分类收进下拉面板，正文不被挤占 */
+  @media (max-width:720px){
+    .card[id],section[id]{scroll-margin-top:66px}
+    .toolbar{padding:8px 0}
+    .toolbar-main{display:flex;gap:8px;align-items:stretch}
+    .search{flex:1 1 auto;min-width:0;height:40px;padding:8px 12px;font-size:16px}
+    .filter-toggle{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;height:40px;padding:0 12px;border:1px solid var(--strong);border-radius:0;background:var(--surface);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .filter-toggle svg{flex:none}
+    .filter-toggle .caret{font-size:10px;color:var(--muted)}
+    /* 正在按某分类筛选时按钮反色，一眼看出不是「全部」 */
+    .filter-toggle.is-filtered{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    .filter-toggle.is-filtered .caret{color:var(--bg)}
+    .filter-panel{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:30;background:var(--surface);border:1.5px solid var(--strong);padding:12px}
+    .filter-panel.open{display:block}
+    .panel-head{display:block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--muted);margin-bottom:10px}
+    .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0}
+    .fbtn{min-height:40px;padding:8px 4px;font-size:12.5px;text-align:center}
+    .count{margin-top:10px}
+    section{margin-top:30px}
+  }
 
   /* sections —— [01] 编号 + 发丝线 */
   section{margin-top:42px;counter-increment:sec}
@@ -205,18 +232,27 @@
     </ul>
   </div>
 
-  <div class="toolbar">
-    <input class="search" id="search" type="search" placeholder="搜索：VPS、域名、DeepSeek、兑换码…" aria-label="搜索羊毛">
-    <div class="filters" id="filters">
-      <button class="fbtn active" data-f="all">全部</button>
-      <button class="fbtn" data-f="nocard">⭐ 无卡免 KYC</button>
-      <button class="fbtn" data-f="urgent">⏰ 本周截止</button>
-      <button class="fbtn" data-f="vps">免费 VPS</button>
-      <button class="fbtn" data-f="domain">域名</button>
-      <button class="fbtn" data-f="ai">AI 额度 / 兑换码</button>
-      <button class="fbtn" data-f="other">其他福利</button>
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-main">
+      <input class="search" id="search" type="search" placeholder="搜索：VPS、域名、兑换码…" aria-label="搜索羊毛">
+      <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel" aria-label="筛选类别，当前：全部">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg>
+        <span id="filterToggleLabel">全部</span><span class="caret" aria-hidden="true">▾</span>
+      </button>
     </div>
-    <div class="count" id="count"></div>
+    <div class="filter-panel" id="filterPanel">
+      <div class="panel-head">筛选类别</div>
+      <div class="filters" id="filters">
+        <button class="fbtn active" data-f="all" aria-pressed="true">全部</button>
+        <button class="fbtn" data-f="nocard" aria-pressed="false">⭐ 无卡免 KYC</button>
+        <button class="fbtn" data-f="urgent" aria-pressed="false">⏰ 本周截止</button>
+        <button class="fbtn" data-f="vps" aria-pressed="false">免费 VPS</button>
+        <button class="fbtn" data-f="domain" aria-pressed="false">域名</button>
+        <button class="fbtn" data-f="ai" aria-pressed="false">AI 额度 / 兑换码</button>
+        <button class="fbtn" data-f="other" aria-pressed="false">其他福利</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
   </div>
 
   <!-- ============ VPS ============ -->
@@ -1606,6 +1642,10 @@
   var sections=[].slice.call(document.querySelectorAll('section[data-sec]'));
   var countEl=document.getElementById('count');
   var emptyEl=document.getElementById('empty');
+  var toolbar=document.getElementById('toolbar');
+  var panel=document.getElementById('filterPanel');
+  var toggle=document.getElementById('filterToggle');
+  var toggleLabel=document.getElementById('filterToggleLabel');
   // 已过期 / 已抢光的卡片沉到各自分区末尾，前面加一条分隔线
   [].forEach.call(document.querySelectorAll('.grid'), function(grid){
     var cards=[].slice.call(grid.children).filter(function(c){return c.classList.contains('card');});
@@ -1650,17 +1690,74 @@
     });
     emptyEl.classList.toggle('hidden', shown>0);
     countEl.textContent = '共 '+items.length+' 条，当前显示 '+shown+' 条';
+    // 手机端筛选按钮同步显示当前分类，非「全部」时反色提示
+    var activeBtn=document.querySelector('.fbtn.active');
+    var label=activeBtn ? activeBtn.textContent.trim() : '全部';
+    toggleLabel.textContent=label;
+    toggle.classList.toggle('is-filtered', filter!=='all');
+    toggle.setAttribute('aria-label','筛选类别，当前：'+label);
   }
+  // 回到当前分类/搜索结果的顶部（紧贴吸顶栏下方）。
+  // 内容变短时若不主动定位，浏览器会把旧滚动位置钳到页面底部，看起来像自动触底。
+  function scrollToResults(always){
+    var targetEl=null;
+    if(!emptyEl.classList.contains('hidden')){
+      targetEl=emptyEl;
+    }else{
+      for(var i=0;i<sections.length;i++){
+        if(!sections[i].classList.contains('hidden')){ targetEl=sections[i]; break; }
+      }
+    }
+    if(!targetEl) return;
+    var y=targetEl.getBoundingClientRect().top + window.pageYOffset - toolbar.offsetHeight - 8;
+    y=Math.max(0,y);
+    if(!always && window.pageYOffset<=y+4) return; // 搜索时人还在顶部附近就不打扰
+    var root=document.documentElement;
+    var prev=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto'; // 立即定位，不走平滑滚动，避免中途被钳到底部
+    window.scrollTo(0,y);
+    requestAnimationFrame(function(){
+      window.scrollTo(0,y); // 移动端地址栏伸缩/重排后再校准一次
+      root.style.scrollBehavior=prev;
+    });
+  }
+  function closePanel(refocus){
+    if(!panel.classList.contains('open')) return;
+    panel.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    if(refocus) toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener('click', function(){
+    var open=panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open?'true':'false');
+  });
+  document.addEventListener('click', function(e){
+    if(panel.classList.contains('open') && !toolbar.contains(e.target)) closePanel(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') closePanel(true);
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth>720) closePanel(false);
+  });
   document.getElementById('filters').addEventListener('click', function(e){
     var b=e.target.closest('.fbtn'); if(!b) return;
-    [].forEach.call(document.querySelectorAll('.fbtn'), function(x){x.classList.remove('active');});
+    var wasOpen=panel.classList.contains('open');
+    [].forEach.call(document.querySelectorAll('.fbtn'), function(x){
+      x.classList.remove('active');
+      x.setAttribute('aria-pressed','false');
+    });
     b.classList.add('active');
+    b.setAttribute('aria-pressed','true');
     filter=b.getAttribute('data-f');
     apply();
+    closePanel(wasOpen);
+    scrollToResults(true); // 切换分类一律回到该分类顶部
   });
   document.getElementById('search').addEventListener('input', function(e){
     q=e.target.value.trim().toLowerCase();
     apply();
+    scrollToResults(false); // 人在深处搜索时回到结果顶部，避免被钳到页脚
   });
   document.addEventListener('click', function(e){
     var b=e.target.closest('.copy'); if(!b) return;
