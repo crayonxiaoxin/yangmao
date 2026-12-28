@@ -62,7 +62,7 @@
   .urgent ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
   .urgent li{font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
   .urgent .when{font-family:var(--mono);font-weight:700;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .urgent a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .urgent a{font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;max-width:100%}
 
   /* toolbar —— 吸顶、发丝线分隔、无模糊 */
   .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;margin-top:6px;border-bottom:1px solid var(--line)}
@@ -219,18 +219,21 @@
 
   <header class="head">
     <h1>最近羊毛合集</h1>
-    <p class="sub">免费 VPS、免费/特价域名、兑换码、AI 额度与其他福利 —— 覆盖最近约一周（11 月底至 12 月 27 日晚上）在 X 与网上出现的信息，中英文来源都有。</p>
-    <p class="meta">数据核查时间：<b>2026 年 12 月 27 日晚上刷新</b>（北京时间约 20:00 核查）· <b>本次新增 8 条、1 条变化</b> · 所有条目均为当天在搜索索引/已打开页面中查到的，<b>没有逐个实际注册验证</b>；单来源、小服务商的条目请按“未验证”看待。来源含每日聚合第 479–481 期（转述 X，X 本环境无法直连、聚合转述已注明）、blog.8ooc.cn、mianfeileida.com、ping4u.cc、Arka 官网等，逐条来源标在每张卡片下。</p>
+    <p class="sub">免费 VPS、免费/特价域名、兑换码、AI 额度与其他福利 —— 覆盖最近约一周（11 月底至 12 月 28 日早上）在 X 与网上出现的信息，中英文来源都有。</p>
+    <p class="meta">数据核查时间：<b>2026 年 12 月 28 日早上刷新</b>（北京时间约 08:00 核查）· <b>本次新增 7 条</b> · 所有条目均为当天在搜索索引/已打开页面中查到的，<b>没有逐个实际注册验证</b>；单来源、小服务商的条目请按“未验证”看待。来源含每日聚合第 483/484/486 期（转述 X，X 本环境无法直连、聚合转述已注明）、LINUX DO 福利羊毛、LowEndTalk、银行优惠汇总（微信 1102 项 / 银联 1232 项，12/28 更新，无新全国性活动）等；<b>Reddit 与 HostLoc 本轮未能直连核查</b>。逐条来源标在每张卡片下。</p>
   </header>
 
   <div class="urgent" role="region" aria-label="马上截止">
     <h2>⏰ 先抢这些 —— 按截止时间排</h2>
     <ul>
-      <li><span class="when">12/28 00:00 截止（北京时间）</span><span><a href="#epic-unbeatable">Epic 神秘游戏第 11 款《UNBEATABLE》免费入库</a>（仅 24 小时，免费领后永久保留）。</span></li>
-      <li><span class="when">12/28 09:00（北京时间）</span><span><a href="#zcode-christmas-1226">智谱 ZCode 1 亿 Token 第二轮额度到期</a>（第二轮已开领，还没领的今早先领）。</span></li>
-      <li><span class="when">12/28 截止</span><span><a href="#apimoor-draw">ApiMoor 补偿抽奖</a>（12/28 12:00 北京时间截止）、<a href="#popvpn-free6m">PopVPN Premium 180 天</a>（码 FREE6M）、<a href="#swifdoo-xmas26">SwifDoo PDF Pro 半年 + 21 款伙伴软件</a>（码 m-swifdoo-xmas26）、<a href="#gog-memoria">GOG 限免《The Dark Eye: Memoria》</a>（12/28 22:00 北京时间截止）、<a href="#alipay-ai-fulishe">支付宝 AI 福利社</a>、<a href="#naixue-blindbox">奈雪抽 80,000 份盲盒礼</a>。</span></li>
-      <li><span class="when">12/29</span><span><a href="#avatar-legends-tagah">Steam Avatar Legends DLC 角色 Tagah 限时免费</a>（12/29 01:00 北京时间截止）、<a href="#yunyoo-3rd">云悠 yunyoo 三周年抽 100 台</a>（12/29 20:00 北京时间开奖）。</span></li>
-      <li><span class="when">12/31 截止</span><span><a href="#fish-audio-s3-pro">Fish Audio S3 Pro 免费 API</a>（模型 s3-pro-free，header 写错会走付费）。</span></li>
+      <li><span class="when">12/28 09:00（北京时间）</span><span><a href="#zcode-christmas-1226">智谱 ZCode 1 亿 Token 第二轮额度到期</a>（还没领的今早先领）。</span></li>
+      <li><span class="when">12/28 12:00（北京时间）</span><span><a href="#apimoor-draw">ApiMoor 补偿抽奖截止</a>。</span></li>
+      <li><span class="when">12/28 22:00（北京时间）</span><span><a href="#gog-memoria">GOG 限免《The Dark Eye: Memoria》截止</a>（免费入库、DRM-free）。</span></li>
+      <li><span class="when">12/28 截止</span><span><a href="#popvpn-free6m">PopVPN Premium 180 天</a>（码 FREE6M）、<a href="#swifdoo-xmas26">SwifDoo PDF Pro 半年 + 21 款伙伴软件</a>（码 m-swifdoo-xmas26）、<a href="#alipay-ai-fulishe">支付宝 AI 福利社</a>、<a href="#naixue-blindbox">奈雪抽 80,000 份盲盒礼</a>、<a href="#inception-mercury">Inception Mercury 服务关停</a>（今天最后一天，之后 API/控制台/数据均不可访问）、<a href="#simplercloud-holiday">SimplerCloud 充值赠送截止</a>（充 $95 送 $5 起，仅前 30 笔；首月 85 折码 HOLIDAYSPECIAL26 本身至 2027-01-11）。</span></li>
+      <li><span class="when">12/29 00:00（北京时间）</span><span><a href="#epic-monument-valley-3">Epic 神秘游戏第 12 款《Monument Valley 3 / 纪念碑谷 3》免费入库</a>（仅 24 小时，PC 版领后永久保留）。</span></li>
+      <li><span class="when">12/29 01:00（北京时间）</span><span><a href="#avatar-legends-tagah">Steam Avatar Legends DLC 角色 Tagah 限时免费截止</a>。</span></li>
+      <li><span class="when">12/29 20:00（北京时间）</span><span><a href="#yunyoo-3rd">云悠 yunyoo 三周年抽 100 台开奖</a>。</span></li>
+      <li><span class="when">12/31 截止</span><span><a href="#fish-audio-s3-pro">Fish Audio S3 Pro 免费 API</a>（模型 s3-pro-free，header 写错会走付费）、<a href="#trivox-christmas2026">Trivox 阿姆斯特丹圣诞 8 折</a>（码 CHRISTMAS2026，续费恢复原价）等既有 12/31 到期项。</span></li>
     </ul>
   </div>
 
@@ -261,6 +264,44 @@
   <section data-sec="vps">
     <div class="sec-head"><h2>免费 VPS / 云服务器</h2><span>含沙盒额度与低价年付（单独标注）</span></div>
     <div class="grid">
+
+<article class="card" id="devsky-paris-free" data-cat="vps nocard" data-name="Devsky 免费巴黎机 4核8GB 30GB SSD KVM Debian 13 共享IPv4 无IPv6 无SLA 免绑卡免实名 未验证">
+        <div class="card-top"><h3>Devsky 免费巴黎机 — 4 核 8GB</h3><span class="tag warn">未验证 · 小商家</span></div>
+        <p class="get">巴黎 KVM 4 vCPU / 8GB / 30GB SSD，聚合站称官方定价页标 24/7 免费、无最大运行时长，每账号 1 台（每 IP 限量口径不一：聚合称每 IP 1 台，商家 GitHub 自述每账号首台永久免费、每 IP 最多 2 台）</p>
+        <p class="how"><b>领法：</b>devsky.cloud 邮箱注册开通，Debian 13 only，共享 IPv4、无 IPv6、无 SLA。</p>
+        <div class="tags"><span class="tag nocard">聚合站称免绑卡免实名 · 未亲自注册验证</span><span class="tag deadline ok">无公布截止 · 商家称 first VM free forever</span></div>
+        <p class="catch"><b>坑：</b>小商家、容量曾打满，能否开出未实测；共享 IPv4、无 IPv6、无 SLA。验证状态：未验证。</p>
+        <p class="src">来源：<a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 484 期转 X 帖</a> · <a href="https://github.com/lockyer-labs/runnersbench/issues/94" target="_blank" rel="noopener">GitHub lockyer-labs/runnersbench issue 94</a></p>
+      </article>
+
+<article class="card" id="vpsnerds-christmas" data-cat="vps" data-name="VPSNerds 圣诞年付 18美元起 续费同价 1核1GB 2核4GB 3核8GB NVMe 免费IPv4 7TB流量 未验证 低价付费">
+        <div class="card-top"><h3>VPSNerds 圣诞年付 — $18/年起、续费同价</h3><span class="tag warn">未验证 · 低价付费</span></div>
+        <p class="get">1 核 1GB / 25GB SSD $18/年，2 核 4GB / 80GB $21/年，2 核 4GB / 100GB NVMe $26/年，3 核 8GB / 256GB NVMe $30/年；免费 IPv4、7TB 月流量、多地区，续费同价</p>
+        <p class="how"><b>领法：</b>vpsnerds.com/christmas-specials/ 下单，无需优惠码。</p>
+        <div class="tags"><span class="tag cardreq">付费购买 · KYC 未查到</span><span class="tag deadline soon">截止 2027-01-02（时区未注明）· 库存未知</span></div>
+        <p class="catch"><b>坑：</b>LET 原帖较早、每日聚合第 483 期新收录；库存与 KYC 未核实，下单前结算页确认。验证状态：未验证。</p>
+        <p class="src">来源：<a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 483 期</a> · <a href="https://lowendtalk.com/discussion/comment/5010798/" target="_blank" rel="noopener">LowEndTalk comment/5010798</a></p>
+      </article>
+
+<article class="card" id="trivox-christmas2026" data-cat="vps urgent" data-name="Trivox 阿姆斯特丹 圣诞8折 CHRISTMAS2026 KVM-1 3.19欧元 KVM-2 6.39欧元 KVM-4 19.99欧元 独立服务器139.99欧元 未验证 低价付费">
+        <div class="card-top"><h3>Trivox 阿姆斯特丹 — 圣诞 8 折</h3><span class="tag warn">未验证 · 低价付费</span></div>
+        <div class="code-row"><code class="code">CHRISTMAS2026</code><button class="copy" data-copy="CHRISTMAS2026">复制</button><span style="font-size:13px">圣诞 8 折（仅新订单）</span></div>
+        <p class="get">KVM-1（1 核 2GB / 10GB NVMe）€3.19/月起，KVM-2（2 核 6GB / 25GB）€6.39/月，KVM-4（8 核 24GB / 75GB）€19.99/月，独立服务器 €139.99/月起</p>
+        <p class="how"><b>领法：</b>trivox.sh 下单填码 CHRISTMAS2026。</p>
+        <div class="tags"><span class="tag cardreq">付费购买 · KYC 未查到</span><span class="tag deadline">截止 2026-12-31（时区未注明）</span></div>
+        <p class="catch"><b>坑：</b>续费恢复原价、非循环折扣；报价不含 VAT；每客户最多 10 笔优惠订单，仅新订单。验证状态：未验证。</p>
+        <p class="src">来源：<a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 484 期</a> · <a href="https://www.ittellyou.com/en/882.html" target="_blank" rel="noopener">ittellyou.com/en/882.html</a></p>
+      </article>
+
+<article class="card" id="simplercloud-holiday" data-cat="vps urgent" data-name="SimplerCloud 新加坡 首月85折 HOLIDAYSPECIAL26 年付8% 两年付12% 充值赠送 充95送5 充150送9 充300送21 2026BONUS 12月28日截止 未验证 低价付费">
+        <div class="card-top"><h3><a href="https://www.simplercloud.com/promotions/" target="_blank" rel="noopener">SimplerCloud 新加坡 — 首月 85 折 + 充值赠送今日截止</a></h3><span class="tag warn">未验证 · 低价付费 · 充值赠送 12/28 截止</span></div>
+        <div class="code-row"><code class="code">HOLIDAYSPECIAL26</code><button class="copy" data-copy="HOLIDAYSPECIAL26">复制</button><span style="font-size:13px">新加坡 SSD Cloud VPS / 云主机首月 85 折，码至 2027-01-11</span></div>
+        <p class="get">新加坡 SSD Cloud VPS / 云主机首月 85 折，年付另享 8%、两年付另享 12%（官方促销页口径，聚合站写的 12/28 截止有误）。另充值赠送 2026-12-28 截止：充 $95 送 $5、$150 送 $9、$300 送 $21，仅前 30 笔，赠额活动结束后 7 个工作日或充值后 30 天内处理</p>
+        <p class="how"><b>领法：</b>my.simplercloud.com 购物车填码 HOLIDAYSPECIAL26；充值赠送走 Account → Add Funds 充值后开工单，标题写 2026BONUS。</p>
+        <div class="tags"><span class="tag cardreq">付费购买 · KYC 未查到</span><span class="tag deadline">充值赠送截止 2026-12-28 · 85 折码至 2027-01-11</span></div>
+        <p class="catch"><b>坑：</b>充值赠送门槛高、回本慢，不建议为赠额充值。验证状态：未验证（官方促销页口径）。</p>
+        <p class="src">来源：<a href="https://www.simplercloud.com/promotions/" target="_blank" rel="noopener">SimplerCloud 官方促销页</a></p>
+      </article>
 
 <article class="card" id="ibm-linuxone" data-cat="vps nocard" data-name="IBM LinuxONE Community Cloud 免费120天 2 vCPU 4GB 50GB s390x 非x86 邮箱申请 项目描述75-500字符 免绑卡">
         <div class="card-top"><h3><a href="https://community.ibm.com/community/user/blogs/elizabeth-k-joseph1/2026/12/16/linuxone-open-source-report-november-2026" target="_blank" rel="noopener">IBM LinuxONE Community Cloud — 免费 120 天</a></h3><span class="tag warn">s390x 架构 · 非 x86</span></div>
@@ -479,14 +520,14 @@
         <p class="src">来源：<a href="https://lowendtalk.com/discussion/225432/epiture-korea-kvm-20-yr-first-10-12-downstream-bgp-vps-4-40-mo-300-giveaway-as401450" target="_blank" rel="noopener">LowEndTalk 原帖</a>（12/23 18:11 北京时间发布）</p>
       </article>
 
-<article class="card" id="hostsailor-christmas" data-cat="vps" data-name="HostSailor 荷兰圣诞年付 MiniSailor CELEBRATE80 首年11.98美元 续费59.88美元 EPYC 未验证 低价付费">
-        <div class="card-top"><h3>HostSailor 荷兰 — 圣诞年付（码与续费价已更正）</h3><span class="tag warn">未验证 · 低价付费</span></div>
+<article class="card" id="hostsailor-christmas" data-cat="vps" data-name="HostSailor 荷兰圣诞年付 MiniSailor CELEBRATE80 首年11.98美元 续费59.88美元 EPYC 三网丢包100% 退款不给 广播IP 风险 未验证 低价付费">
+        <div class="card-top"><h3>HostSailor 荷兰 — 圣诞年付（码与续费价已更正）</h3><span class="tag warn">⚠️ 有丢包/退款风险转述 · 未验证 · 低价付费</span></div>
         <div class="code-row"><code class="code">CELEBRATE80</code><button class="copy" data-copy="CELEBRATE80">复制</button><span style="font-size:13px">MiniSailor 1C/1G/30G NVMe/1TB 流量首年 $11.98/年</span></div>
         <p class="get">EPYC 9534、1Gbps。<b>更正（每日聚合第 469 期）：</b>正确码为 CELEBRATE80（此前页上的 HostSailor80 / Sailor80 两码说法作废）；$11.98/年是首年一次性折扣，续费原价 $59.88/年，不是续费同价</p>
         <p class="how"><b>领法：</b>hostsailor.com/christmasdeals 下单填码 CELEBRATE80，结算页核价后再付款。</p>
         <div class="tags"><span class="tag cardreq">付费购买 · 支付/实名未核</span><span class="tag deadline ok">截止未注明</span></div>
-        <p class="catch"><b>坑：</b>首年价、续费涨回原价 $59.88/年；仅聚合转述更正，库存未验证，下单前结算页核价。验证状态：未验证。</p>
-        <p class="src">来源：每日聚合第 469 期更正 · <a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 449 期（12/23 15:37，转述 X，X 本环境无法直连）</a></p>
+        <p class="catch"><b>⚠️ 风险标注（每日聚合第 483 期转 X，未验证）：</b>称 $11.98/年荷兰机三网丢包 100% 连不上、退款不给、换 IP 仍为广播 IP，谨慎下单。<b>坑：</b>首年价、续费涨回原价 $59.88/年；仅聚合转述更正，库存未验证，下单前结算页核价。验证状态：未验证。</p>
+        <p class="src">来源：每日聚合第 483 期转 X（风险标注）· 每日聚合第 469 期更正 · <a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 449 期（12/23 15:37，转述 X，X 本环境无法直连）</a></p>
       </article>
 
 <article class="card" id="liveterminal" data-cat="vps" data-name="LiveTerminal.ai 新年 12个月免费试用 WINTER2026 KYC 赫尔辛基 Hetzner NAT 未验证">
@@ -1073,12 +1114,12 @@
       <div class="row" data-cat="vps" data-name="DediRock 年付"><span class="rn">DediRock</span><span class="rg">2GB KVM <b>$12.88/年</b>（1 核/2GB/30GB/2TB，纽约/洛杉矶）</span><span class="rc">3–5 天交付，续费价未注明。<a href="https://lowendtalk.com/discussion/224003/dedirocks-2nd-annual-black-friday-deals-let-scavenger-hunt-1000-cash-prize" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
       <div class="row" data-cat="vps" data-name="D4 Networks 每日特价"><span class="rn">D4 Networks</span><span class="rg">12 月每日一deal，第 1 天：2GB <b>$28/年</b>，流量 <b>2TB/月</b>，续费同价 $28/年已确认，每地 10 台（纽约/达拉斯/阿姆斯特丹）</span><span class="rc">⚠️ 纠正：公告称 4TB 流量，官方配置页实测为 2TB/月。码 <code class="code">I9BK22TZ4R</code> <button class="copy" data-copy="I9BK22TZ4R">复制</button> <a href="https://lowendtalk.com/discussion/224365/d4-networks-december-to-remember-kvm-from-28-usd-a-year-a-new-deal-every-day-nyc-dallas-ams" target="_blank" rel="noopener">LowEndTalk →</a> <a href="https://www.waikey.com/vps-offers/d4-networks-december-to-remember-kvm-28-year/" target="_blank" rel="noopener">waikey →</a></span></div>
       <div class="row" data-cat="vps" data-name="DeluxHost 网络星期一"><span class="rn">DeluxHost</span><span class="rg">Cyber Monday <b>€5/年</b> 起（ALPHA 1 核/512MB/5GB，纯 IPv6）</span><span class="rc">库存有限。<a href="https://lowendtalk.com/discussion/224264/deluxhost-cyber-monday-is-here-4-new-vps-series-from-5-year-ryzen-7950x-intel-xeon-nl" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
-      <div class="row" data-cat="vps" data-name="CentrixNodes 75折"><span class="rn">CentrixNodes</span><span class="rg">75% off，VPS $0.64/月起 / $10/年（1 核/1GB/10GB/20TB）</span><span class="rc">码 <code class="code">BF75</code> <button class="copy" data-copy="BF75">复制</button> <a href="https://lowendtalk.com/discussion/224160/us-black-friday-cyber-monday-vps-from-0-64-mo-75-off-vps-10-yr-vps-dedis-from-40-mo" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
+      <div class="row" data-cat="vps" data-name="CentrixNodes 新年价 Buffalo KVM 512MB纯IPv6 0.75美元月 7美元年 1GB 10美元年 独立IPv4 1GB15美元 2GB25美元 30TB 免费BGP 未验证"><span class="rn">CentrixNodes</span><span class="rg">新年价 Buffalo KVM：512MB / 15GB 纯 IPv6 <b>$0.75/月或 $7/年</b>，1GB / 30GB 纯 IPv6 <b>$10/年</b>；带独立 IPv4 的 1GB <b>$15/年</b>、2GB <b>$25/年</b>；30TB 月流量、免费 BGP，商家称续费同价</span><span class="rc">LowEndTalk 12/27 新帖，帖内链接下单折扣自动应用；未写截止；小商家未验证；洛杉矶机房 2027 年 2 月中才开。付费购买，KYC 帖内未提。<a href="https://lowendtalk.com/discussion/225615/us-new-year-2027-vps-0-75-mo-7-yr-free-bgp-30tb-bw-la-expansion" target="_blank" rel="noopener">LowEndTalk discussion/225615 →</a></span></div>
       <div class="row" data-cat="vps" data-name="SurferCloud 试用"><span class="rn">SurferCloud</span><span class="rg">试用 $9.9/年（1 核/1GB/40GB/200GB 出站）；首购 $2.9/月</span><span class="rc">⚠️ 续费涨价：年付续 $48/年，月付续 $7.5/月。<a href="https://www.surfercloud.com/zh/promos/ulighthost" target="_blank" rel="noopener">活动页 →</a></span></div>
       <div class="row" data-cat="vps" data-name="CubePath 五折"><span class="rn">CubePath</span><span class="rg">弗吉尼亚新机房全场 5 折，整个 12 月（仅共享 CPU 通用型）</span><span class="rc"><a href="https://lowendtalk.com/discussion/224320/new-virginia-location-us-east-50-off-general-purpose-vps-all-december" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
       <div class="row" data-cat="vps" data-name="Guhya 九折"><span class="rn">Guhya</span><span class="rg">云主机 9 折（转售 Akamai/DO/Hetzner/UpCloud/Vultr）</span><span class="rc">码 <code class="code">GUHYABFCLOUD</code> <button class="copy" data-copy="GUHYABFCLOUD">复制</button> 到 12/31。<a href="https://x.com/VPSLabHQ/status/2127749562370859238" target="_blank" rel="noopener">X 帖子 →</a></span></div>
       <div class="row" data-cat="vps" data-name="Oracle Always Free 警告"><span class="rn">⚠️ Oracle 提醒</span><span class="rg">Always Free ARM 已在 6/15 砍半到 <b>2 OCPU / 12GB</b>；闲置 7 天（CPU P95/网络/内存都 &lt;20%）可能被回收</span><span class="rc">且注册要卡。<a href="https://x.com/0xjackkk/status/2127242062689181770" target="_blank" rel="noopener">X 帖子 →</a></span></div>
-      <div class="row" data-cat="vps" data-name="ChicagoServers 黑五延期 50forlife2026"><span class="rn">ChicagoServers</span><span class="rg">黑五延期：全场 KVM <b>5 折循环</b>，<b>$2.50/月起</b>（洛杉矶、阿姆斯特丹、迈阿密、达拉斯、纽约；芝加哥 $5.00/月起），续费同价；Ryzen 9950X 独享核心 + NVMe，不限流量</span><span class="rc">码 <code class="code">50forlife2026</code> <button class="copy" data-copy="50forlife2026">复制</button> 只限新单；截止时间未注明；未验证（经 VPS 聚合第 309 期转述）。<a href="https://x.com/VPSLabHQ/status/2129018027999956999" target="_blank" rel="noopener">X 帖子 →</a></span></div>
+      <div class="row" data-cat="vps" data-name="ChicagoServers 50forlife2026 全场KVM5折 循环折扣 续费同价 月付2.50美元起 未公布截止 未验证 勿与ChicagoVPS混淆"><span class="rn">ChicagoServers</span><span class="rg">全场 KVM <b>5 折、循环折扣续费同价</b>，<b>月付 $2.50 起</b>（洛杉矶、阿姆斯特丹、迈阿密、达拉斯、纽约；芝加哥 $5.00/月起）；Ryzen 9950X 独享核心 + NVMe，不限流量</span><span class="rc">码 <code class="code">50forlife2026</code> <button class="copy" data-copy="50forlife2026">复制</button> 每日聚合第 484 期转 X 称新码，未公布截止，未找到官方页核实，标未验证、下单前结算页验码；勿与 ChicagoVPS 混淆。付费购买，KYC 未查到。<a href="https://news.linkeverythingy.com/deals/topic/VPS" target="_blank" rel="noopener">每日聚合第 484 期 →</a></span></div>
       <div class="row" id="smarthost" data-cat="vps" data-name="SmartHost 特价 抽奖 Ryzen 9900X VPS 免费一年 已过期" style="opacity:.55"><span class="rn">SmartHost ❌ 已过期</span><span class="rg"><b>$10.95/年</b>（1 核/1GB/10GB NVMe/1TB，港/新/日）；Ryzen 9900X $15.95/年</span><span class="rc">9900X 码 <code class="code">BF2026-VCXV</code> <button class="copy" data-copy="BF2026-VCXV">复制</button> 码已过期（到 2026-12-15）。抽奖：抽 10 台 Ryzen 9900X VPS 免费一年（价值 $15.95/年），LowEndTalk 帖内回复 <code class="code">#SmartHostCyberWeekDeals!</code> <button class="copy" data-copy="#SmartHostCyberWeekDeals!">复制</button> 参与、无需购买，参与截止 2026-12-15 23:59 PST（北京时间 12/16 15:59），12/16 开奖。<b>❌ 已过期：</b>抽 10 台 9900X 免费一年与 $15.95/年活动价均已于北京时间 2026-12-16 15:59 截止。来源 LowEndTalk discussion/224205。<a href="https://lowendtalk.com/discussion/224205/sizzling-hot-smarthost-cyber-week-sale-ryzen-9900x-blowout-giveaways" target="_blank" rel="noopener">LowEndTalk →</a></span></div>
     
     </div>
@@ -1413,6 +1454,15 @@
     <div class="sec-head"><h2>兑换码 / AI 额度</h2><span>先是马上过期的，再是带码的，最后是免码注册送</span></div>
     <div class="grid">
 
+<article class="card" id="google-antigravity-apps" data-cat="ai" data-name="Google Antigravity Apps 免费部署 付费订阅专属 AI Pro Ultra 最多10个应用 Cloud Run Firestore cloud.run 非纯免费 未验证">
+        <div class="card-top"><h3><a href="https://linux.do/t/topic/3440439" target="_blank" rel="noopener">Google Antigravity Apps — 免费部署（付费订阅专属）</a></h3><span class="tag warn">付费订阅专属 · 非纯免费 · 未验证</span></div>
+        <p class="get">个人 Google AI Pro / Ultra 订阅用户可在 Antigravity Remote 模式部署最多 10 个免费线上应用（含 Cloud Run 托管、Firestore、Google 登录、.cloud.run 地址，每项目最多绑 5 个 .cloud.run 域名），免费层不需绑卡 / 账单账号</p>
+        <p class="how"><b>领法：</b>以个人 Google AI Pro / Ultra 订阅账号在 Antigravity Remote 模式部署应用（细则见来源帖）。</p>
+        <div class="tags"><span class="tag cardreq">仅个人 AI Pro / Ultra 付费订阅 · 非纯免费 · 免费层不需绑卡/账单账号</span><span class="tag deadline ok">无固定到期日（来源称）</span></div>
+        <p class="catch"><b>坑：</b>Free / AI Plus / 工作学校账号不符合，受地区资格限制；单区域、每服务最多 1 实例、闲置缩容到零；10 个额度与 AI Studio 等共享；订阅到期后能否继续用未公布。仅论坛帖 + 二手整理核对官方文档，未验证。</p>
+        <p class="src">来源：<a href="https://linux.do/t/topic/3440439" target="_blank" rel="noopener">LINUX DO topic/3440439</a> · <a href="https://www.allagent.wiki/blog/antigravity-apps-fullstack-deploy-20261227/" target="_blank" rel="noopener">allagent.wiki 整理</a></p>
+      </article>
+
 <article class="card" id="fish-audio-s3-pro" data-cat="ai nocard urgent" data-name="Fish Audio S3 Pro 免费API s3-pro-free 旗舰TTS 付费价15美元每百万UTF-8字节 12月31日截止 免绑卡">
         <div class="card-top"><h3><a href="https://mianfeileida.com/ai-credits.html" target="_blank" rel="noopener">Fish Audio S3 Pro — 免费 API</a></h3><span class="tag warn">12/31 截止 · 与注册送额度是两回事</span></div>
         <p class="get">旗舰 TTS 模型 s3-pro-free 免费（付费价 $15/百万 UTF-8 字节），合理使用上限未公布</p>
@@ -1590,7 +1640,7 @@
         <p class="get">以上 6 个码站主今晚实测为「此前已兑换」（说明码本身曾有效，他人可能仍可兑，未验证、限量随时失效），合计最高 126,500 分</p>
         <p class="how"><b>领法：</b>pixai.art 登录 → 个人资料 → Membership &amp; Credits → Redeem a code，逐个输入，每码每账号一次。</p>
         <div class="tags"><span class="tag nocard">不绑卡 · 不实名</span><span class="tag deadline soon">期限未公布 · 限量先到先得</span></div>
-        <p class="catch"><b>坑：</b>同批另 8 个码今晚实测已死，不要再试：US338XYY 已达使用上限；PVHYZFTN、D8J89QF5、ZG28FMEC、KD4JS4Q6776FYY、25XZ23QWN95D、PVJBVFHW7UCA、58PCGQE4 均已过期。来源说法冲突（有人称全过期、有人 12/22 凌晨兑到 138,500 分），以上面 6 个为准、兑到多少算多少，失败跳过别重试。验证状态：未验证（站主账号实测结果如上）。<b>12/25 新码实测：</b>W3P8CCCA8GU7 站主账号已兑换过（原奖励 10,000 点），8BGZWMTE 已达使用上限，两码均未到账，不要再试。<b>12/26 新码实测：</b>W3YJA6W4（Real Sound 读者礼物，称 20,000 点、限 2,000 名、至 2027-01-31）站主账号今早实测已达使用上限、未到账，余额仍 460,100，不要再试。<b>12/27 早无新兑换码</b>（W3YJA6W4 已达上限、VHYX7M7Y 是新号邀请返利老号不能用，均不要再试）。</p>
+        <p class="catch"><b>坑：</b>同批另 8 个码今晚实测已死，不要再试：US338XYY 已达使用上限；PVHYZFTN、D8J89QF5、ZG28FMEC、KD4JS4Q6776FYY、25XZ23QWN95D、PVJBVFHW7UCA、58PCGQE4 均已过期。来源说法冲突（有人称全过期、有人 12/22 凌晨兑到 138,500 分），以上面 6 个为准、兑到多少算多少，失败跳过别重试。验证状态：未验证（站主账号实测结果如上）。<b>12/25 新码实测：</b>W3P8CCCA8GU7 站主账号已兑换过（原奖励 10,000 点），8BGZWMTE 已达使用上限，两码均未到账，不要再试。<b>12/26 新码实测：</b>W3YJA6W4（Real Sound 读者礼物，称 20,000 点、限 2,000 名、至 2027-01-31）站主账号今早实测已达使用上限、未到账，余额仍 460,100，不要再试。<b>12/27 早无新兑换码</b>（W3YJA6W4 已达上限、VHYX7M7Y 是新号邀请返利老号不能用，均不要再试）。<b>12/28 早无新兑换码</b>（旧码 PVHYZFTN / D8J89QF5 / ZG28FMEC / W3YJA6W4 已过期或达上限、VHYX7M7Y 为新号邀请返利，均不要再试）。</p>
         <p class="src">来源：<a href="https://note.com/tonari_ruka/n/nd440f55e9f4f" target="_blank" rel="noopener">note.com/tonari_ruka</a> · <a href="https://linux.do/t/topic/3398521" target="_blank" rel="noopener">LINUX DO topic/3398521</a> · <a href="https://realsound.jp/tech/2026/12/post-2626096.html" target="_blank" rel="noopener">Real Sound（W3YJA6W4）</a></p>
       </article>
 
@@ -2118,12 +2168,12 @@
         <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
       </article>
 
-<article class="card" data-cat="ai nocard" data-name="Inception Mercury 1亿 token">
-        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Inception Mercury — 1 亿免费 token</a></h3></div>
+<article class="card" id="inception-mercury" data-cat="ai nocard urgent" data-name="Inception Mercury 1亿 token 12月28日关停 今天最后一天 wind-down">
+        <div class="card-top"><h3><a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">Inception Mercury — 1 亿免费 token（12/28 关停）</a></h3><span class="tag warn">12/28 关停 · 今天最后一天</span></div>
         <p class="get">新 API key 送 1 亿免费 token（Mercury 模型）</p>
         <p class="how"><b>领法：</b>注册并新建 API key 即得。</p>
-        <div class="tags"><span class="tag nocard">免绑卡</span></div>
-        <p class="catch"><b>坑：</b>核实于 2026-11-03，时间较旧，领前请确认仍有效。</p>
+        <div class="tags"><span class="tag nocard">免绑卡</span><span class="tag deadline">12/28 关停 · 今天最后一天（具体时区未公布）</span></div>
+        <p class="catch"><b>坑：</b>官方 wind-down 称服务持续到 2026-12-28、之后 API / 控制台 / 数据均不可访问（具体时区未公布），有额度今天用完、重要数据先导出。原核实于 2026-11-03，时间较旧。</p>
         <p class="src">来源：<a href="https://aicredits.tech/blog/free-ai-credits-claim-december-2026" target="_blank" rel="noopener">aicredits.tech</a></p>
       </article>
 
@@ -2555,12 +2605,30 @@
     <div class="sec-head"><h2>其他福利</h2><span>订阅、游戏与杂项</span></div>
     <div class="grid">
 
-<article class="card" id="epic-unbeatable" data-cat="other nocard urgent" data-name="Epic 神秘游戏第11款 UNBEATABLE 免费入库 仅24小时 12月28日00点截止 Windows">
-        <div class="card-top"><h3>Epic 神秘游戏第 11 款《UNBEATABLE》免费入库</h3><span class="tag warn">仅 24 小时</span></div>
+<article class="card" id="epic-monument-valley-3" data-cat="other nocard urgent" data-name="Epic 神秘游戏第12款 Monument Valley 3 纪念碑谷3 免费入库 原价14.99美元 PC版 扩展包The Garden of Life 12月29日00点截止">
+        <div class="card-top"><h3>Epic 神秘游戏第 12 款《Monument Valley 3 / 纪念碑谷 3》免费入库</h3><span class="tag warn">仅 24 小时 · 未亲自领取</span></div>
+        <p class="get">原价 $14.99，PC 版领取后永久保留，扩展包 The Garden of Life 对拥有者免费（据转述）</p>
+        <p class="how"><b>领法：</b>Epic Games Store 免费游戏页登录领取（通常需账号开启 2FA）。</p>
+        <div class="tags"><span class="tag nocard">免绑卡 · 免实名 · 通常需 Epic 账号开启 2FA</span><span class="tag deadline">截止北京时间 2026-12-29 00:00（12/28 16:00 UTC）· 仅 24 小时</span></div>
+        <p class="catch"><b>坑：</b>仅 PC 版，移动版仍付费；下一款神秘游戏 12/29 00:00 北京时间接棒。多源一致，未亲自领取。</p>
+        <p class="src">来源：<a href="https://www.gamermarkt.com/blog/epic-games-free-games/" target="_blank" rel="noopener">gamermarkt.com</a> · <a href="https://linux.do/c/welfare/36" target="_blank" rel="noopener">LINUX DO 福利羊毛</a></p>
+      </article>
+
+<article class="card" id="zlibrary-christmas" data-cat="other" data-name="Z-Library 半个月会员 圣诞树 站内兑换码 App翻倍 12月27日至1月10日 未验证">
+        <div class="card-top"><h3><a href="https://linux.do/t/topic/3439165" target="_blank" rel="noopener">Z-Library — 半个月会员</a></h3><span class="tag warn">未验证</span></div>
+        <p class="get">半个月会员；App 领取可能翻倍（未验证）</p>
+        <p class="how"><b>领法：</b>登录主页下拉点圣诞树，复制站内生成的兑换码提交激活（每人站内生成、无公开通用码）。</p>
+        <div class="tags"><span class="tag">帖内未提绑卡实名</span><span class="tag deadline soon">活动期 2026-12-27 至 2027-01-10（具体时区未公布）</span></div>
+        <p class="catch"><b>坑：</b>仿冒站多，认准平时用的官方入口；免费账号原本每天可下 10 本，会员增益有限。验证状态：未验证。</p>
+        <p class="src">来源：<a href="https://linux.do/t/topic/3439165" target="_blank" rel="noopener">LINUX DO topic/3439165</a></p>
+      </article>
+
+<article class="card soldout" id="epic-unbeatable" data-cat="other nocard" data-name="Epic 神秘游戏第11款 UNBEATABLE 免费入库 仅24小时 已过期 已被纪念碑谷3接替 Windows">
+        <div class="card-top"><h3>Epic 神秘游戏第 11 款《UNBEATABLE》免费入库 ❌ 已过期</h3><span class="tag warn">❌ 已过期 · 仅 24 小时</span></div>
         <p class="get">原价 $27.99，免费领取后永久保留（本体非试玩）</p>
         <p class="how"><b>领法：</b>Epic Games Store 登录，游戏页/免费区点 Get，确认 $0 订单入库。</p>
-        <div class="tags"><span class="tag nocard">免绑卡 · 免实名 · 需 Epic 账号且开启双重验证 2FA</span><span class="tag deadline">截止北京时间 2026-12-28 00:00 · 仅 24 小时</span></div>
-        <p class="catch"><b>坑：</b>仅 Windows 版、无 Mac/主机版；只入 Epic 库、不送 Steam 版；下一款神秘游戏随即接档。</p>
+        <div class="tags"><span class="tag nocard">免绑卡 · 免实名 · 需 Epic 账号且开启双重验证 2FA</span><span class="tag warn">❌ 已过期（北京时间 2026-12-28 00:00 已截止，已被第 12 款《纪念碑谷 3》接替）</span></div>
+        <p class="catch"><b>已过期：</b>已于北京时间 2026-12-28 00:00 截止，已被第 12 款《Monument Valley 3 / 纪念碑谷 3》接替。<b>原坑：</b>仅 Windows 版、无 Mac/主机版；只入 Epic 库、不送 Steam 版。</p>
         <p class="src">来源：<a href="https://gamegeeks.net/news/unbeatable-free-epic-games-store-how-to-claim/" target="_blank" rel="noopener">gamegeeks.net</a> · <a href="https://www.ubergizmo.com/2026/12/epic-unbeatable-free-deal/" target="_blank" rel="noopener">ubergizmo.com</a></p>
       </article>
 
@@ -3097,15 +3165,15 @@
   <section data-sec="sources">
     <div class="sec-head"><h2>消息都从哪些渠道来</h2><span>每天早晚各刷新一次</span></div>
     <div class="channels">
-      <div class="chan"><h3>每日羊毛 digest <span>· news.linkeverythingy.com</span></h3><p>每日汇总贴，免费 VPS、域名、AI 额度的大头来自这里，本页不少条目经它转述。本轮为每日聚合第 475–478 期（12/26 晚至 12/27 早，X 无法直连、聚合转述已注明），另参考 AI 额度汇总仍 12/25 版无新增、primekhatab 无今日新条、LINUX DO 福利羊毛、HostLoc（搜索无 12/26–27 新帖索引，不等于无新帖）、LowEndTalk / LowEndSpirit、Reddit（域名受限、聚合替代）。</p></div>
+      <div class="chan"><h3>每日羊毛 digest <span>· news.linkeverythingy.com</span></h3><p>每日汇总贴，免费 VPS、域名、AI 额度的大头来自这里，本页不少条目经它转述。本轮为每日聚合第 483/484/486 期（转述 X，X 本环境无法直连、聚合转述已注明），另参考 LINUX DO 福利羊毛、LowEndTalk、银行优惠汇总（微信 1102 项 / 银联 1232 项，12/28 更新，无新全国性活动）；Reddit 与 HostLoc 本轮未能直连核查。</p></div>
       <div class="chan"><h3>X（Twitter）</h3><p>VPS 与羊毛类账号的发帖（如 VPSLabHQ）。X 无法直连，原文多数没打开，多经 digest 与聚合号转述，聚合转述已在卡片里逐条注明。</p></div>
       <div class="chan"><h3>LINUX DO <span>· 福利羊毛版块</span></h3><p>国内羊毛帖的主要来源，Leaflow、Nodaroo、中国电信 TeleAgent 等条目出自这里。</p></div>
-      <div class="chan"><h3>HostLoc</h3><p>老牌主机论坛的优惠与免费帖，偏 VPS 和域名。本轮搜索无 12/26–27 新帖索引（不等于无新帖）。</p></div>
+      <div class="chan"><h3>HostLoc</h3><p>老牌主机论坛的优惠与免费帖，偏 VPS 和域名。本轮未能直连核查（不等于无新帖）。</p></div>
       <div class="chan"><h3>LowEndTalk / LowEndSpirit</h3><p>英文 VPS 社区，商家特价、抽奖和事故通报（如 DediRock、SmartHost、FDC 事件）多来自这里。</p></div>
-      <div class="chan"><h3>Reddit <span>· r/freebies</span></h3><p>英文免费福利版块，补充海外订阅与软件类福利。本轮域名受限、聚合替代。</p></div>
+      <div class="chan"><h3>Reddit <span>· r/freebies</span></h3><p>英文免费福利版块，补充海外订阅与软件类福利。本轮未能直连核查。</p></div>
       <div class="chan"><h3>清单与聚合站</h3><p>aihr.wang 月度清单、aicredits.tech、Perq、undercut.deals、primekhatab、gg.deals、Field of Gamers、nacionale.com 等，AI 额度、注册送与游戏限免类条目主要靠它们汇总。</p></div>
       <div class="chan"><h3>服务商官网与活动页</h3><p>腾讯云、Proton、packet.ai 等官方页面，用来复核价格、库存和截止时间 —— 最终以官网为准。</p></div>
-      <div class="chan"><h3>羊毛助手银行优惠汇总 <span>· <a href="https://bank.vooqqqm.com" target="_blank" rel="noopener">bank.vooqqqm.com</a></span></h3><p>银行优惠汇总：微信 1103 项 / 银联 1232 项（12/27 更新，新增全地域小券、无新全国性活动），微信立减金 / 云闪付专题，每日更新，本页「支付立减金」分区多条出自这里。</p></div>
+      <div class="chan"><h3>羊毛助手银行优惠汇总 <span>· <a href="https://bank.vooqqqm.com" target="_blank" rel="noopener">bank.vooqqqm.com</a></span></h3><p>银行优惠汇总：微信 1102 项 / 银联 1232 项（12/28 更新，无新全国性活动），微信立减金 / 云闪付专题，每日更新，本页「支付立减金」分区多条出自这里。</p></div>
     </div>
     <p class="src-note">刷新节奏：每天早上 08:00 汇总过去 24 小时出现的新条目；晚上 20:00 再补一次近 12 小时的，并复核当天到期的条目、把已过期的标出来。逐条来源都标在每张卡片下方。</p>
   </section>
@@ -3113,7 +3181,7 @@
   <div class="empty hidden" id="empty">没有匹配的条目，换个关键词或筛选试试。</div>
 
   <footer>
-    数据来源（2026 年 12 月 27 日晚上刷新，本次新增 8 条、1 条变化）：每日聚合第 479–481 期（转述 X，X 本环境无法直连、聚合转述已注明）、blog.8ooc.cn、mianfeileida.com、ping4u.cc、Arka 官网；此前来源包括 2026 年 12 月 27 日早上刷新（本次新增 5 条，每日聚合第 475–478 期（12/26 晚至 12/27 早，X 无法直连、聚合转述已注明）、AI 额度汇总仍 12/25 版无新增、primekhatab 无今日新条、LINUX DO 福利羊毛、HostLoc（搜索无 12/26–27 新帖索引，不等于无新帖）、LowEndTalk / LowEndSpirit、Reddit（域名受限、聚合替代）、羊毛助手银行汇总（微信 1103 项/银联 1232 项，12/27 更新，新增全地域小券、无新全国性活动））、2026 年 12 月 26 日晚上刷新（本次新增 8 条，每日聚合第 471–474 期（09:37–18:37，X 无法直连、聚合转述已注明）、AI 额度汇总仍 12/25 版无新增、primekhatab 无今日新条、LINUX DO 福利羊毛、HostLoc（搜索无 12/26 新帖，不等于无新帖）、LowEndTalk / LowEndSpirit、Reddit（索引受限、聚合替代）、羊毛助手银行汇总（微信 1099 项/银联 1224 项，12/26 更新，新增全地域小券、无新全国性活动））、2026 年 12 月 26 日早上刷新（本次新增 7 条，每日聚合第 467–470 期（12/25 21:37–12/26 06:37，X 无法直连、聚合转述已注明）、AI 额度汇总仍 12/25 版无新增、primekhatab 无新条（Namefi SHANGHAI 页上已有且已过期）、LINUX DO 福利羊毛、HostLoc（搜索无可核实新帖）、LowEndTalk / LowEndSpirit、Reddit（直连受限、聚合替代）、羊毛助手银行优惠汇总（微信 1092 项/银联 1216 项，12/26 更新，新增全是地域小券、无新全国性活动））、2026 年 12 月 25 日晚上刷新（每日聚合至第 466 期 18:37（X 无法直连、聚合转述已注明）、AI 额度汇总 12/25 版（正文无新增免费条目）、primekhatab（无可确认新条）、LINUX DO 福利羊毛、HostLoc（搜索无可确认今晚新帖）、LowEndTalk / LowEndSpirit、Reddit（直连受限、聚合替代）、羊毛助手银行优惠汇总（微信 1088 项/银联 1200 项，12/25 更新，新增全是地域小券、无新全国性活动））、2026 年 12 月 25 日早上刷新（每日聚合第 459–462 期、AI 额度汇总 12/24 版、primekhatab、LINUX DO、HostLoc、LowEndTalk、Reddit、羊毛助手银行优惠汇总微信 1085 项/银联 1191 项）及每日聚合第 457–458 期（12/24 15:37–18:37，X 无法直连、聚合转述已注明）、AI 额度汇总 12/24 版（正文无新增免费条目）、primekhatab（无 12 小时内新条）、LINUX DO、LowEndTalk、HostLoc（搜索无今日新帖可核实）、Reddit（直连受限、聚合替代）、羊毛助手银行优惠汇总（微信 1081 项/银联 1181 项，12/24 更新，无新全国性微信/云闪付活动）、每日聚合第 451–454 期（12/23 21:37–12/24 06:37，X 无法直连、聚合转述已注明）、AI 额度汇总 12/22 版（无 12/23–24 更新）、primekhatab、LINUX DO、LowEndTalk、HostLoc（本次未能核实到新帖）、Reddit（直连受限、聚合转述）、羊毛助手银行优惠汇总（微信 1079 项/银联 1176 项，12/24 更新，无新内地全国性活动）、每日聚合第 447–450 期（X 无法直连、聚合转述已注明）、AI 额度汇总 12/22 版（无 12/23 更新）、primekhatab、LINUX DO、LowEndTalk、羊毛助手银行优惠汇总（微信 1079 项/银联 1169 项，12/23 更新）、Field of Gamers《Dungeon Clawler》报道、nacionale.com 免费 Steam 游戏汇总、凤凰网/本地宝转载（蜜雪冰城/爷爷不泡茶/奈雪）、LINUX DO topic/3406716（麦当劳薯条券）、gamerant.com 与 gaming.lenovo.com 活动页（Lenovo《Prey》）、每日聚合第 439–446 期、gg.deals / Field of Gamers 等、 note.com 与 LINUX DO（PixAI 兑换码）、网易（支付宝 AI 福利社）、aipromonow（Unite MCP）、Claude 官方支持页、LINUX DO Kiro 帖、PixAI 官方新闻、gg.deals / Field of Gamers / Notebookcheck 的 Demonic Mahjong 报道、每日聚合第 436–438 期、LINUX DO（HubSpot × ChatGPT Business，已拉闸）、每日聚合第 433 期（PixAI 兑换码）、AllTick 官方公告、gg.deals 与 blog.keeoto.com（Lenovo《Evoland》）、中国银联官方公告、凤凰网/本地宝（瑞幸冬至第一杯）、LowEndTalk（LiveTerminal.ai）、每日聚合第 427–428 期、4gamers（Graveyard Keeper）、Nintendo Life（Avatar Legends Tagah）、每日聚合第 425–426 期、OpenRouter 官方模型页、saibodan 12/20 期、aicredits.tech（You.com 12/20 复核）、primekhatab、LINUX DO、LowEndTalk、每日聚合第 395–422 期、Namecheap 官方活动页、aipromonow 与 cryptobriefing、saibodan、allagent.wiki、4gamers 与 gamerant、IT之家与 Polygon、LINUX DO（ZCode 第二批）、LowEndTalk（GreenCloud 风险帖）、KmerHosting 官方文档、Articul8 官方页与 Perq 12/17 复核、pogwire、beebulletin、vgtimes、gamizm、framesgames、comicbook、Google 官方博客、Jagex 官方、MakeUseOf、primekhatab、Impulse AI 官网与 Show HN、look-ai.loc.cc、LINUX DO、LowEndTalk、羊毛助手银行优惠汇总、s.eus、每日羊毛 digest（news.linkeverythingy.com）、aihr.wang 月度清单、aicredits.tech、Perq（12/1 核实）、undercut.deals（12/1 更新）、各服务商官网等，逐条来源已标在每张卡片下。这是一份 2026 年 12 月 27 日晚上刷新的快照，价格、库存和兑换码随时会变，领取前以官方页面为准。
+    数据来源（2026 年 12 月 28 日早上刷新，本次新增 7 条）：每日聚合第 483/484/486 期（转述 X，X 本环境无法直连、聚合转述已注明）、LINUX DO 福利羊毛、LowEndTalk、银行优惠汇总（微信 1102 项 / 银联 1232 项，12/28 更新，无新全国性活动）等，Reddit 与 HostLoc 本轮未能直连核查；此前来源包括 2026 年 12 月 27 日晚上刷新（本次新增 8 条、1 条变化，每日聚合第 479–481 期（转述 X，X 本环境无法直连、聚合转述已注明）、blog.8ooc.cn、mianfeileida.com、ping4u.cc、Arka 官网）、2026 年 12 月 27 日早上刷新（本次新增 5 条，每日聚合第 475–478 期（12/26 晚至 12/27 早，X 无法直连、聚合转述已注明）、AI 额度汇总仍 12/25 版无新增、primekhatab 无今日新条、LINUX DO 福利羊毛、HostLoc（搜索无 12/26–27 新帖索引，不等于无新帖）、LowEndTalk / LowEndSpirit、Reddit（域名受限、聚合替代）、羊毛助手银行汇总（微信 1103 项/银联 1232 项，12/27 更新，新增全地域小券、无新全国性活动））、2026 年 12 月 26 日晚上刷新（本次新增 8 条，每日聚合第 471–474 期（09:37–18:37，X 无法直连、聚合转述已注明）、AI 额度汇总仍 12/25 版无新增、primekhatab 无今日新条、LINUX DO 福利羊毛、HostLoc（搜索无 12/26 新帖，不等于无新帖）、LowEndTalk / LowEndSpirit、Reddit（索引受限、聚合替代）、羊毛助手银行汇总（微信 1099 项/银联 1224 项，12/26 更新，新增全地域小券、无新全国性活动））、2026 年 12 月 26 日早上刷新（本次新增 7 条，每日聚合第 467–470 期（12/25 21:37–12/26 06:37，X 无法直连、聚合转述已注明）、AI 额度汇总仍 12/25 版无新增、primekhatab 无新条（Namefi SHANGHAI 页上已有且已过期）、LINUX DO 福利羊毛、HostLoc（搜索无可核实新帖）、LowEndTalk / LowEndSpirit、Reddit（直连受限、聚合替代）、羊毛助手银行优惠汇总（微信 1092 项/银联 1216 项，12/26 更新，新增全是地域小券、无新全国性活动））、2026 年 12 月 25 日晚上刷新（每日聚合至第 466 期 18:37（X 无法直连、聚合转述已注明）、AI 额度汇总 12/25 版（正文无新增免费条目）、primekhatab（无可确认新条）、LINUX DO 福利羊毛、HostLoc（搜索无可确认今晚新帖）、LowEndTalk / LowEndSpirit、Reddit（直连受限、聚合替代）、羊毛助手银行优惠汇总（微信 1088 项/银联 1200 项，12/25 更新，新增全是地域小券、无新全国性活动））、2026 年 12 月 25 日早上刷新（每日聚合第 459–462 期、AI 额度汇总 12/24 版、primekhatab、LINUX DO、HostLoc、LowEndTalk、Reddit、羊毛助手银行优惠汇总微信 1085 项/银联 1191 项）及每日聚合第 457–458 期（12/24 15:37–18:37，X 无法直连、聚合转述已注明）、AI 额度汇总 12/24 版（正文无新增免费条目）、primekhatab（无 12 小时内新条）、LINUX DO、LowEndTalk、HostLoc（搜索无今日新帖可核实）、Reddit（直连受限、聚合替代）、羊毛助手银行优惠汇总（微信 1081 项/银联 1181 项，12/24 更新，无新全国性微信/云闪付活动）、每日聚合第 451–454 期（12/23 21:37–12/24 06:37，X 无法直连、聚合转述已注明）、AI 额度汇总 12/22 版（无 12/23–24 更新）、primekhatab、LINUX DO、LowEndTalk、HostLoc（本次未能核实到新帖）、Reddit（直连受限、聚合转述）、羊毛助手银行优惠汇总（微信 1079 项/银联 1176 项，12/24 更新，无新内地全国性活动）、每日聚合第 447–450 期（X 无法直连、聚合转述已注明）、AI 额度汇总 12/22 版（无 12/23 更新）、primekhatab、LINUX DO、LowEndTalk、羊毛助手银行优惠汇总（微信 1079 项/银联 1169 项，12/23 更新）、Field of Gamers《Dungeon Clawler》报道、nacionale.com 免费 Steam 游戏汇总、凤凰网/本地宝转载（蜜雪冰城/爷爷不泡茶/奈雪）、LINUX DO topic/3406716（麦当劳薯条券）、gamerant.com 与 gaming.lenovo.com 活动页（Lenovo《Prey》）、每日聚合第 439–446 期、gg.deals / Field of Gamers 等、 note.com 与 LINUX DO（PixAI 兑换码）、网易（支付宝 AI 福利社）、aipromonow（Unite MCP）、Claude 官方支持页、LINUX DO Kiro 帖、PixAI 官方新闻、gg.deals / Field of Gamers / Notebookcheck 的 Demonic Mahjong 报道、每日聚合第 436–438 期、LINUX DO（HubSpot × ChatGPT Business，已拉闸）、每日聚合第 433 期（PixAI 兑换码）、AllTick 官方公告、gg.deals 与 blog.keeoto.com（Lenovo《Evoland》）、中国银联官方公告、凤凰网/本地宝（瑞幸冬至第一杯）、LowEndTalk（LiveTerminal.ai）、每日聚合第 427–428 期、4gamers（Graveyard Keeper）、Nintendo Life（Avatar Legends Tagah）、每日聚合第 425–426 期、OpenRouter 官方模型页、saibodan 12/20 期、aicredits.tech（You.com 12/20 复核）、primekhatab、LINUX DO、LowEndTalk、每日聚合第 395–422 期、Namecheap 官方活动页、aipromonow 与 cryptobriefing、saibodan、allagent.wiki、4gamers 与 gamerant、IT之家与 Polygon、LINUX DO（ZCode 第二批）、LowEndTalk（GreenCloud 风险帖）、KmerHosting 官方文档、Articul8 官方页与 Perq 12/17 复核、pogwire、beebulletin、vgtimes、gamizm、framesgames、comicbook、Google 官方博客、Jagex 官方、MakeUseOf、primekhatab、Impulse AI 官网与 Show HN、look-ai.loc.cc、LINUX DO、LowEndTalk、羊毛助手银行优惠汇总、s.eus、每日羊毛 digest（news.linkeverythingy.com）、aihr.wang 月度清单、aicredits.tech、Perq（12/1 核实）、undercut.deals（12/1 更新）、各服务商官网等，逐条来源已标在每张卡片下。这是一份 2026 年 12 月 28 日早上刷新的快照，价格、库存和兑换码随时会变，领取前以官方页面为准。
   </footer>
 </div>
 
